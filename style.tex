@@ -1,0 +1,150 @@
+
+%%%%%%%%%%%%%%%%%%% Code Presentation %%%%%%%%%%%%%%%%%%%
+%\definecolor{FUgreen}{RGB}{153,204,0}
+%\definecolor{FUblue}{RGB}{0,51,102}
+%\definecolor{DBblue}{RGB}{0,102,204}
+%\definecolor{DBbluedark}{RGB}{0,51,102}
+
+\definecolor{FUgreen}{cmyk}{0.2, 0, 1, 0}
+\definecolor{FUblue}{cmyk}{1, 0.21,0,0.65}
+\definecolor{attention}{cmyk}{0, 0.8, 0.61, 0.2}
+\definecolor{DBblue}{RGB}{0,102,204}
+\definecolor{DBbluedark}{RGB}{0,51,102}%{cmyk}{1, 0.21,0 , 0.65}
+
+
+%Code Colors
+\definecolor{codedarkblue}{cmyk}{1, 0.55, 0, 0.74}
+\definecolor{codeviolettblue}{cmyk}{0.56, 0.49, 0, 0.31}
+\definecolor{codepurple}{cmyk}{0.49, 0.56, 0, 0.40}
+\definecolor{codegreen}{cmyk}{0.35, 0, 0.42, 0.27}
+\definecolor{codered}{cmyk}{0, 0.92, 0.73, 0.31}%{0, 0.64, 0.51, 0.58}
+\definecolor{codeturquiose}{cmyk}{1, 0, 0.10, 0.32}
+
+%%%%%%%%%%%%%%%%%%% Code Presentation %%%%%%%%%%%%%%%%%%%
+\renewcommand{\lstlistingname}{Source Code}% Listing -> Source Code
+\lstloadlanguages{Python, HTML, Haskell, Java, SQL, [LaTeX]TeX, bash} % R, SQL
+\lstset{
+   basicstyle=\color{codedarkblue}\small\ttfamily\selectfont,	% \scriptsize the size of the fonts that are used for the code
+   backgroundcolor = \color{gray!10},	% legt Farbe der Box fest
+   breakatwhitespace=false,	% sets if automatic breaks should only happen at whitespace
+   breaklines=true,			% sets automatic line breaking
+   captionpos=b,				% sets the caption-position to bottom, t for top
+   commentstyle=\color{codegreen},% comment style
+   frame=single,				% adds a frame around the code
+   keepspaces=true,			% keeps spaces in text, useful for keeping indentation
+							% of code (possibly needs columns=flexible)
+   keywordstyle=\bfseries\color{codepurple},% keyword style
+   ndkeywordstyle=\color{codeturquiose}\bfseries,
+   numbers=left,				% where to put the line-numbers;
+   							% possible values are (none, left, right)
+   numberstyle=\scriptsize\color{gray!70},	% the style that is used for the line-numbers
+   numbersep=9pt,			% how far the line-numbers are from the code
+   stepnumber=1,				% nummeriert nur jede i-te Zeile
+   showspaces=false,			% show spaces everywhere adding particular underscores;
+							% it overrides 'showstringspaces'
+   %showstringspaces=false,	% underline spaces within strings only
+   showtabs=false,			% show tabs within strings adding particular underscores
+   flexiblecolumns=true,
+   %tabsize=1,				% the step between two line-numbers. If 1: each line will be numbered
+   stringstyle=\color{codered}\ttfamily,	% string literal style
+   numberblanklines=false,				% leere Zeilen werden nicht mitnummeriert
+   aboveskip=1ex, 
+   belowskip=1ex,
+   showstringspaces=false
+}
+
+\lstdefinestyle{html}{
+   language=HTML,
+}
+\lstdefinestyle{konsole}{
+    language=bash,
+    numbers=none
+}
+\lstdefinestyle{py}{
+   language=Python,
+   showspaces=false,
+}
+\lstdefinestyle{hs}{
+   language=Haskell,
+}
+\lstdefinestyle{sql}{
+   language=SQL,
+}
+\lstdefinestyle{pseudo}{
+   language = Python,
+   mathescape = true,
+   keywords = {do, procedure, end, while, if, else},
+}
+\lstdefinestyle{java}{
+	language=Java,
+    keywords={typeof, new, true, false, catch, function, return, null, catch, switch, var, if, in, while, do, else, case, break},
+    ndkeywords={class, export, boolean, throw, implements, import, this},
+	extendedchars=true,% lets you use non-ASCII characters;
+    % for 8-bits encodings only, does not work with UTF-8
+}
+\lstdefinestyle{R}{
+	language=R,
+	extendedchars=true,% for 8-bits encodings only,
+    % does not work with UTF-8
+}
+\lstdefinestyle{tex}{
+    language=[LaTeX]TeX,
+    escapeinside={\%*}{*)},     % if you want to add LaTeX within your code
+    texcsstyle=*\bfseries\color{blue},% hervorhebung der tex-Schlüsselwörter
+    morekeywords={*, lstinputlisting, includegraphics, rowcolor, columncolor, listoffigures, lstlistoflistings, subsection, subsubsection, part, chapter, paragraph, subparagraph, titlehead, publishers, textcolor, tableofcontents, colorbox, fcolorbox, definecolor, cellcolor, url, linktocpage, subtitle, subject, maketitle, usetikzlibrary, node, path, addbibresource, printbibliography, autoref, nameref, hyperref, href, DeclareSIUnit, sisetup, num, si, SI, mathbb, multirow,  DeclareMathOperator, operatorname, setlength, listoftables, eqref, implies, underset, overset},% if you want to add more keywords to the set
+    numbers=none,
+    numbersep=0pt,
+    mathescape=false,
+    xleftmargin=\dimexpr\abstand-1em\relax,	% Abstand zum linken Layoutrand
+    framexleftmargin=\dimexpr\abstand-1.5em\relax,
+    breaklines=false,
+}
+
+%%%%%%%%%%%%%%%%%%% Text Formatting %%%%%%%%%%%%%%%%%%%
+\newcommand\bbf[1]{\textcolor{FUblue}{\textbf{#1}}}
+\newcommand\bgf[1]{\textcolor{FUgreen}{\textbf{#1}}}
+\newcommand\brf[1]{\textcolor{attention}{\textbf{#1}}}
+\newcommand\tbf[1]{\textcolor{white}{\textbf{#1}}}
+
+\newcommand\headb[1]{\textcolor{FUblue}{\textbf{#1}}\vspace{1mm}\\}
+\newcommand\headg[1]{\textcolor{darkgray}{\textbf{#1}}\vspace{1mm}\\}
+
+
+%Infobox
+%Quelle: https://tex.stackexchange.com/questions/530441/side-text-box-placing
+%Corner style Quelle: https://tex.stackexchange.com/questions/196821/sharp-corners-to-tcolorbox
+\newcommand{\infobox}[4]{%\infobox{width}{title}{text}{text daneben}
+\noindent \vspace{-4mm}\\
+\begin{minipage}{\textwidth-#1}
+#4
+\end{minipage}
+\hspace{0.3cm}
+\begin{minipage}{#1-0.3cm}
+\begin{tcolorbox}[colframe=FUblue,colback=FUblue!8!white,arc=0pt,outer arc=0pt,width=\textwidth, title=\textbf{#2}]#3\end{tcolorbox}
+\end{minipage}
+}
+
+\newcommand{\infoboxins}[4]{
+\InsertBoxR{#2}{
+\begin{tcolorbox}[colframe=FUblue,colback=FUblue!8!white,arc=0pt,outer arc=0pt,width=#1, title=\textbf{#3}]#4\end{tcolorbox}
+}
+}
+
+
+\newcommand{\infoboxcode}[4]{
+%\vspace{-2mm}
+\begin{wrapfigure}[#2]{r}{0pt}
+\begin{tcolorbox}[colframe=FUblue,colback=FUblue!8!white,arc=0pt,outer arc=0pt,width=#1, title=\textbf{#3}]#4\end{tcolorbox}
+\end{wrapfigure}
+}
+
+%%%%%%%%%%%%%%%%%% ToDo Notes %%%%%%%%%%%%%%%%
+\newcommand{\addinfo}[1]{\todo[inline, color=codedarkblue, textcolor=white]{Info hinzufügen: #1}}
+\newcommand{\revsect}[1]{\todo[color=codeturquiose]{Revise Section: #1}}
+\newcommand{\addopt}[1]{\todo[color=codepurple, textcolor=white]{Extra: #1}} \newcommand{\addref}[1]{\todo[color=codegreen]{Add reference: #1}}
+\newcommand{\doformat}[1]{\todo[color=codered]{Format: #1}}
+\newcommand{\done}[1]{\todo[disable]{#1}\addcontentsline{tdod}{todo}{\sout{#1}}}
+
+%%%%%%%%%%%%%%%%%% Section & ToC %%%%%%%%%%%%%%%%
+%\newcommand{\oblsubsection}[1]{\textcolor{FUblue}{\subsection{#1}}%\label{sec:#2}}
+%\newcommand{\optsubsection}[1]{\textcolor{gray}{\subsection{#1}}%\label{sec:#2}}

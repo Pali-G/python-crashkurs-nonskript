@@ -1,0 +1,1467 @@
+\documentclass{article}
+\input{usepackages.tex}
+\input{style.tex}
+\input{insbox.tex}
+\title{\bbf{Python-Crashkurs}}
+\author{Patricia Gerbig}
+\date{WISE 2025/26}
+
+\begin{document}
+\maketitle
+\noindent Danke an Conrad Schweiker für das Korrekturlesen!\\
+Und danke an Oliver Pauls für das Erstellen der Installationsanleitung!
+\setcounter{tocdepth}{2}
+\tableofcontents 
+\vspace {10mm}
+Für diesen Crashkurs verwenden wir Python 3, Numpy, Matplotlib und Scipy sowie den Texteditor Visual Studio Code und ein Terminal.\\
+Der erste Teil ist für die Personen, die noch keine Programmiererfahrungen haben. Wir erklären euch in diesem Teil, wie man wie ein Programmierer denkt und unabhängig von der Sprache Probleme löst. Das heißt, es werden erst Konzepte erarbeitet, die dann in Code umgewandelt werden.
+Die Beispiele, die hier gezeigt werden, werden zwar in Python sein, aber ihr seid dazu aufgerufen, euch erst mal weniger Gedanken über die Syntax zu machen und eher die Konzepte dahinter zu verstehen. Dazu werden wir erst mal die Grundbegriffe erklären.
+
+
+\setcounter{section}{-1}
+\section{Hinweise zur Installation von Python}
+Es gibt viele Wege Python zu installieren, wenn es überhaupt notwendig ist. Denn auf vielen Betriebssystemen ist Python, sogar Python3, bereits vorinstalliert.\\
+Der Grund wieso es trotzdem ein Thema ist, ist wegen der Version von Python3. Denn mit den Versionen ändert sich zum Beispiel mal die Syntax oder die Art und Weise wie eine Funktion funktioniert. Dies kann dazu führen, dass auf zwei Geräten der gleiche Code unterschiedliche Ergebnisse hervorbringen kann. Und wenn man an Abgaben von Übungszetteln denkt, ist das nicht gerade vorteilhaft.\\
+Deshalb macht es Sinn, immer die neuste Version von Python3 installiert zu haben. Vorinstallierte Versionen hängen jedoch gerne einige Monate bis Jahre zurück. Deshalb sollte man natürlich darauf achten die neuste Version zu installieren. Aber was heute das neuste ist kann schnell veraltet sein. Der zweite Punkt, der bei der Installation berüchsichtigt werden sollte ist deshalb, dass es eine einfache und schnelle Möglichkeit gibt Updates zu installieren. Und das im Idealfall nicht nur für Python selbst, sondern auch für alle Libraries (quasi Erweiterungen von Python), die wir nutzen werden.\\
+\subsection{Was wird benötigt für diesen Crashkurs?}
+Für diesen Crashkurs wird folgendes benötigt:
+\begin{itemize}
+    \item Python3 (idealerweise die neuste Version)
+    \item ein Texteditor (z.B. Visual Studio Code)
+    \item für Numerik relevante Python Libraries:
+    \begin{itemize}
+        \item NumPy
+        \item Matplotlib
+        \item Scipy
+    \end{itemize}
+\end{itemize}
+\subsubsection{Hinweis zur Wahl des Texteditors}
+Unter einigen Programmierern ist die Wahl des Texteditors eine sehr leidenschaftliche und identitätsstiftende Entscheidung, weshalb es viele Artikel gibt, die die verschiedenen Optionen vergleichen. Hier wollen wir es aber simple und pragmatisch halten.\\
+Während des Python Crashkurses werde ich alles in \bbf{Visual Studio Code (VSCode)} oder \bbf{VSCodium} demonstrieren.
+
+\infobox{0.5\textwidth}{Was ist VSCode bzw. VSCodium und wo liegt der Unterschied?}{
+Visual Studio Code ist ein Texteditor von Microsoft. Der Source Code, in dem dieser programmiert ist, ist allerdings Open Source. Das bedeutet (um mal ganz stumpf Wikipedia zu zitieren), dass der Source Code öffentlich ist und von dritten eingesehen, geändert, genutzt und im Anschluss auch verteilt werden kann.\\
+Wenn man sich VSCode dann von Microsoft runterlädt, wird dies allerdings lizensiert, sodass die Open Source \textit{Eigenschaften} verloren gehen.\\
+Welche Vor- und Nachteile Open Source bietet, soll gar nicht Thema dieses Crashkurses sein. Falls ihr jedoch Open Source Software bevorzugt, stellt VSCodium eine gleichwertige alternative zu VSCode dar.}
+{\headb{Wieso VSCode/VSCodium?}
+\vspace{-10mm}\\
+\begin{itemize}
+    \item Es ist nur sehr wenig Einrichtungsaufwand nötig und die Einrichtung ist, im Vergleich zu anderen Texteditoren, sehr intuitiv. Zum Beispiel können Extensions wie in App Stores installiert werden und die Einstellungen können graphisch angepasst werden. %ToDo irgendwann bessere Formulierung.
+    \item Der Texteditor ist gut rein \textit{graphisch} verwendbar. Man muss sich also keine Keyboard Shortcuts und Befehle angucken, um ihn verwenden zu können.
+    \item Er ist auf allen drei gängigen Betriebssystemen (Linux, MacOS und Windows) verfügbar.
+    \item Erweiterungen und Individualisierungen sind einfach möglich. Es ist also ein Texteditor, der bis zu einem bestimmten Punkt mit euren Ansprüchen mitwächst.
+\end{itemize}}
+\vspace{2mm}\\
+Es steht euch natürlich frei für diesen Crashkurs jeden Texteditor zu verwenden, den ihr wollt. Falls ihr nur noch keine persönliche Präferenz habt, zum Beispiel weil ihr das erste Mal programmiert, ist es empfehlenswert erstmal mit einem der beiden zu starten.
+
+\subsection{Installationsanleitung}
+Vor dem Start der Installation sollten, unabhängig vom Betriebssystem, man einige Punkte berücksichtigen:
+\begin{itemize}
+    \item Es sollte \bbf{keine andere Python Variante installiert} sein, die nicht vorinstalliert ist oder die über den gleichen Package-Manager verwaltet wird, wie den,  der verwendet wird, um die neue Version zu installieren.
+    \item Alle Software-Updates sollten vorher installiert werden (Damit nicht allzu lange zu warten, ist sowieso immer eine gute Idee).
+    \item Es sollte eine stabile Internetverbindung bestehen (wenn ihr in der Uni seid, richtet euch zuerst \bbf{eduroam} ein anstatt \_Free\_Wifi-Berlin oder eurem Hotspot zu nutzen).
+\end{itemize}
+\subsection{Linux}
+Auf Linux ist eine vernünfitge Installation glücklicherweise simpel, da Programme zur Paketverwaltung, sog. \bbf{Package-Manager} in den verschiedenen Linux-Versionen (Distributionen) bereits installiert sind. Mit deren Hilfe ist es sehr einfach, alles benötigte zu installieren. \\
+Außerdem ist meistens bereits eine relativ aktuelle Version installiert (oder wird es sein, sobald ihr euer System vollständig aktualisiert habt). \\
+Da die Package-Manager der unteschiedlichen Distributionen unterschiedlich heißen und verschiedene Befehle verwenden, gehe ich hier auf die gängigsten Distributionen ein, nämlich solche, die auf Debian basieren --- dazu gehören u.a. Ubuntu, Linux Mint und natürlich Debian selbst --- sowie Fedora. \\\\
+Bevor du anfängst, dein System, bzw. Python zu aktualisieren, kannst du zunächst einmal schauen, ob du bereits die aktuellste Python-Version installiert hast. Dazu verwendest du unter allen Distributionen den folgenden Befehl:
+\begin{lstlisting}[style=konsole]
+python3 --version
+\end{lstlisting}
+Welche die neueste Version ist, kannst du \href{https://www.python.org/downloads/}{hier} herausfinden (aber bitte lade dir die dort nicht herunter). \\
+Falls du bereits die neuste Version hast, kannst du zu Schritt 3 deiner jeweiligen Distribution springen.
+\subsubsection{Linux Mint, Ubuntu, Debian}
+Diese Distributionen verwenden das \bbf{Apt} Paketmanagementsystem.
+\begin{enumerate}
+    \item Führe ein Systemupgrade durch. Dazu führst du zunächst den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo apt update
+\end{lstlisting}
+    Danach führst du dann diesen Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo apt upgrade
+\end{lstlisting}
+    dabei wirst du gefragt, ob du das Upgrade fortsetzen willst:
+\begin{lstlisting}[numbers=none]
+Do you want to continue? [Y/n]
+\end{lstlisting}
+    Das bestätigst du dann, indem du \texttt{Y} tippst und mit der Enter-Taste bestätigst. \\
+    Starte im Anschluss dein Gerät neu. Jetzt solltest du die neuste Python-Version haben.
+    \item Falls du nach dem Systemupgrade noch nicht die neuste Python-Version hast, kannst du es noch explizit nachträglich installieren. Dazu führst du den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo apt install python3
+\end{lstlisting}
+    Und bestätigst wieder mit \texttt{Y} und der Enter-Taste. \\
+    Dies installiert automatisch die neuste Version, welche mit künftigen Systemupgrades automatisch aktualisiert wird.
+    \item Jetzt kannst du die benötigten Python Bibliotheken installieren. \\
+    Dazu führst du den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo apt install python3-numpy python3-matplotlib python3-scipy
+\end{lstlisting}
+    Auch hier bestätigst du wieder die Installation.
+    \item Als letzten Schritt installierst du jetzt VS Codium. \\
+    Dafür gibt es eine kürzere Variante, die ohne Weiteres erstmal \bbf{nur unter Ubuntu} funktioniert, da dort der \bbf{Snap} Paketmanager vorinstalliert ist:
+\begin{lstlisting}[style=konsole]
+snap install codium --classic
+\end{lstlisting}
+    Unter \bbf{allen anderen genannten Distributionen} funktioniert die folgende Variante aber auch, ohne dass Snap installiert ist. Diese Variante wirkt zwar komplizierter, ist es aber nicht wirklich und ermöglicht dir zudem, dass du VS Codium wie gewohnt installieren und aktualisieren kannst. \\
+    Dazu führst du zunächst den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+wget -qO - https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg \
+    | gpg --dearmor \
+    | sudo dd of=/usr/share/keyrings/vscodium-archive-keyring.gpg
+\end{lstlisting}
+    Darauf folgend führst du dann diesen Befehl aus:
+\begin{lstlisting}[numbers=none]
+echo -e 'Types: deb\nURIs: https://download.vscodium.com/debs\nSuites: vscodium\nComponents: main\nArchitectures: amd64 arm64\nSigned-by: /usr/share/keyrings/vscodium-archive-keyring.gpg' \
+| sudo tee /etc/apt/sources.list.d/vscodium.sources
+\end{lstlisting}
+    Diese beiden Befehle haben nun VS Codium zu der Liste der installierbaren Pakete hinzugefügt, sodass du es nun wie gewohnt installieren kannst:
+\begin{lstlisting}[numbers=none]
+sudo apt install codium
+\end{lstlisting}
+\end{enumerate}
+\subsubsection{Fedora}
+Diese Distribution verwendet das \bbf{DNF} Paketmanagementsystem.
+\begin{enumerate}
+    \item Führe ein Systemupgrade durch. Dazu führst du zunächst den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo dnf upgrade --refresh
+\end{lstlisting}
+    Starte im Anschluss dein Gerät neu. Jetzt solltest du die neuste Python-Version haben.
+    \item Falls du nach dem Systemupgrade noch nicht die neuste Python-Version hast, kannst du es noch explizit nachträglich installieren. Dazu führst du den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo dnf install python3
+\end{lstlisting}
+    Dies installiert automatisch die neuste Version, welche mit künftigen Systemupgrades automatisch aktualisiert wird.
+    \item Jetzt kannst du die benötigten Python Bibliotheken installieren. \\
+    Dazu führst du den folgenden Befehl aus:
+\begin{lstlisting}[style=konsole]
+sudo dnf install python3-numpy python3-matplotlib python3-scipy
+\end{lstlisting}
+    \item Als letzten Schritt installierst du jetzt VS Codium. \\
+    Die folgende Variante wirkt zwar kompliziert, ist es aber nicht wirklich und und ermöglicht dir zudem, dass du VS Codium wie gewohnt installieren und aktualisieren kannst. \\
+    Dazu führst du zunächst den folgenden Befehl aus:
+\begin{lstlisting}[numbers=none]
+sudo rpmkeys --import https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/-/raw/master/pub.gpg
+\end{lstlisting}
+    Darauf folgend führst du dann diesen Befehl aus:
+\begin{lstlisting}[numbers=none]
+printf "[gitlab.com_paulcarroty_vscodium_repo]\nname=download.vscodium.com\nbaseurl=https://download.vscodium.com/rpms/\nenabled=1\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/-/raw/master/pub.gpg\nmetadata_expire=1h\n" | sudo tee -a /etc/yum.repos.d/vscodium.repo
+\end{lstlisting}
+    Diese beiden Befehle haben nun VS Codium zu der Liste der installierbaren Pakete hinzugefügt, sodass du es nun wie gewohnt installieren kannst:
+\begin{lstlisting}[numbers=none]
+sudo dnf install codium
+\end{lstlisting}
+\end{enumerate}
+
+\subsection{Windows}
+Unter Windows (ab Windows 10) lässt sich die Installation von Python sehr simpel mittels des \bbf{Microsoft Stores} realisieren:
+\begin{enumerate}
+    \item Öffne dazu zunächst den Microsoft Store.
+    \item Klicke dann auf das Suchfeld und durchsuch den Store nach \texttt{Python}.
+    \item Dir werden nun mehrere Python-Versionen angezeigt. Wähle von diesen die Neueste aus (zum Zeitpunkt der Erstellung dieser Anleitung ist es die Version Python 3.13), bzw. die Version mit der \bbf{höchsten Versionsnummer}.
+    \item Drücke schließlich noch auf den Installieren-Knopf.
+\end{enumerate}
+Jetzt hast du automatisch Python und das Python-Bibliotheksverwaltungstool \bbf{pip} installiert. Pip nutzen wir nun direkt, um die benötigten drei Bibliotheken zu installieren:
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{img/installation/Windows-Terminal.png}
+    \caption{Terminal Startansicht}
+    \label{fig:windows-terminal-view}
+\end{figure}
+\begin{enumerate}
+    \item Drücke dazu zunächst die Windows \ \faWindows\ -Taste \ und suche nach dem Programm \texttt{Terminal} (s. \autoref{fig:windows-terminal-view}), indem du es in der App-Liste suchst oder im Suchfeld \texttt{Terminal} eingibst.
+    \item In dem neuen Fenster gibst du nun den folgenden Befehl ein:
+\begin{lstlisting}[numbers=none]
+pip install numpy matplotlib scipy
+\end{lstlisting}
+\end{enumerate}
+Wenn der Befehl durchgelaufen ist, dann sind auch schon alle benötigten Bibliotheken installiert! \\\\
+\begin{minipage}{0.4\textwidth}
+    \vspace{-3.5em}
+    Abschließend installierst du noch VSCodium. Die aktuelle Version findest du \href{https://github.com/VSCodium/vscodium/releases}{hier}. Dort suchst du ganz oben den neuesten Eintrag, also den der mit \texttt{latest} markiert ist. Innerhalb dieses Eintrages siehst du eine Liste an Links, wobei ein Block mit \texttt{Windows} beschriftet ist. Innerhalb dieses Blockes wählst du dann den ersten Downloadlink (s. \autoref{fig:windows-vscodium-download}). \\\\
+    Danach führst die gedownloadete Datei aus und folgst den Anweisungen des Installationsprozesses. Nach Abschluss hast du VSCodium auch schon installiert!
+\end{minipage} \hfill
+\begin{minipage}{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{img/installation/Windows-VSCode-github-help.png}
+    \captionof{figure}{VSCodium GitHub Seite mit Downloadlink}
+    \label{fig:windows-vscodium-download}
+\end{minipage}
+
+\subsection{MacOS}
+Unter MacOS haben wir 2 Möglichkeiten:
+\begin{enumerate}
+    \item Man kann sich mit dem Package-Manager \bbf{Homebrew} alle benötigten Packages installieren.
+    \item Man kann \bbf{Anaconda} nutzen, um die neuste Python Version und Package-Manager zu installieren.
+\end{enumerate}
+Beide Varianten haben den Vorteil, dass man die seine Pakete installieren und \textit{sauber} updaten, sowie alte, ungenutzte Pakete einfach entfernen kann. Bei anderen Wegen der Installation ist dies leider häufig nicht gegeben.\\
+Keiner der beiden Optionen ist generell besser oder schlechter. Es hängt vor allem von euch ab, was ihr benötigt. Hier ein kleiner Vergleich:
+\FloatBarrier
+\begin{table}[h]
+    \centering
+    %\setlength{\leftmargini}{0.4cm}
+    \begin{tabular}{| m{0.115\textwidth} | m{0.4\textwidth} | m{0.4\textwidth}|}
+    \hline
+    \rowcolor{FUblue}
+         & \textbf{\textcolor{white}{Pro}} & \textbf{\textcolor{white}{Contra}} \\
+         \hline
+       \bbf{Homebrew}  & 
+       \begin{itemize}
+            \item Man kann mehr als nur Python darüber verwalten: z.B. auch VSCodium.
+            \item Falls man sich doch umentscheidet, ist Homebrew deutlich einfacher vollständig zu deinstallieren, im Vergleich zu Anaconda.
+       \end{itemize}&
+       \begin{itemize}
+           \item Falls man irgendwann mal mehr oder spezielle Python-Packages brauchst, ist die Auswahl leider nur auf die wichtigsten beschränkt. (Man kann mit Pip und Virtual Environments arbeiten, wenn ein Paket nicht auf Homebrew verfügbar ist, aber ein bisschen einarbeiten muss man sich dafür schon.)
+       \end{itemize}\\
+       \hline
+       \bbf{Anaconda} &
+       \begin{itemize}
+           \item Es gibt eine riesige Auswahl an Packages für Python.
+           \item Falls man bestimmte Versionen von einem Paket brauchst, ist die Verwaltung davon ziemlich easy.
+       \end{itemize}& 
+       \begin{itemize}
+           \item Man muss sich etwas einarbeiten, damit alles funktioniert.
+           \item Eine vollständige Deinstallation ist nicht ganz so intuitiv.
+       \end{itemize}\\
+       \hline
+    \end{tabular}
+    \caption{Vergleich: Homebrew und Anaconda}
+    \label{tab:cmp-brew-conda}
+\end{table}
+\FloatBarrier
+\noindent Wenn ihr Programmieranfänger seit, empfehle ich aber prinzipiell eher Homebrew.
+\subsubsection{Installation mit Homebrew}
+\begin{enumerate}
+    \item Das Gerät auf Software-Updates prüfen und diese ggf. installieren. (Man findet diese unter \textit{Einstellungen} $\rightarrow$ \textit{Allgemeines})
+    \item Als Nächstes wollen wir überprüfen, welches Python standardmäßig genutzt wird. Dies können wir mit folgendem Befehl überprüfen:
+\begin{lstlisting}[style=konsole]
+% which python3
+\end{lstlisting}
+    Die Ausgabe sollte \textit{/usr/bin/python3} sein. (Falls nein, bittet um Hilfe bei der Installation)
+    \item Als nächstes installieren wir Homebrew.\\
+    \begin{minipage}{.43\textwidth}
+        \vspace{2mm}
+        Dies machen wir, in dem unser Terminal öffnen (z.B. mit \textit{Command + Space} und dann \textit{Terminal} eingeben und \textit{Enter} drücken). Dann öffnen wir unseren Browser und rufen \href{brew.sh}{brew.sh} auf.\\
+        Den darauf angezeigten Befehl (s. \autoref{fig:homebrew-webside}) kopieren wir und fügen ihn in unser Terminal ein und klicken anschließend Enter.\\
+        Jetzt erscheint eine Zeile, wo man sein Passwort für das Gerät eingeben muss. Dies muss man "blind" eingegeben, im Sinne von man sieht nicht was man eingibt und auch keine Platzhalter dafür.\\
+        \end{minipage}\hfill
+        \begin{minipage}{.47\textwidth}
+            \vspace{-6.5mm}
+            \centering
+            \includegraphics[width=\linewidth]{img/installation/MacOS-Homebrew-Startpage.png}
+            \captionof{figure}{Homebrew Startseite mit Installationsbefehl}
+            \label{fig:homebrew-webside}
+        \end{minipage}
+    \vspace{-2mm}\\
+    Die Installation von Homebrew kann jetzt einige Zeit dauern, da ggf. die Command Line Tools noch installiert werden müssen. Falls diese noch nicht installiert sind, bekommt ihr im Terminal eine Benachrichtigung, in der ihr gefragt werden, ob ihr mit der Installation einverstanden seid. Nach der Bestätigung wird die Homebrew-Installation fortgesetzt.
+    \item Sobald die Installation fertig ist, können wir ohne den letzten Schritt Homebrew noch nicht verwenden. Probiere dies gerne aus, in dem du \text{brew help} in dein Terminal eingibst. Du solltest dann eine Fehlermeldung bekommen, dass der Befehl noch nicht gefunden sei.\\
+    Damit der Befehl gefunden wird, kannst du folgenden Befehl in dein Terminal ausführen:
+\begin{lstlisting}[style=konsole]
+% (echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> /Users/deinnutzername/.zprofile
+\end{lstlisting}
+    \begin{minipage}{0.43\textwidth}
+    \textit{deinnutzername} sollte dabei entsprechend angepasst werden. Allerdings wird dir am Ende der Installation von Homebrew im Terminal auch der angepasste Befehl angezeigt, so dass du ihn einfach herauskopieren kannst.\vspace{2.5mm}\\
+    Starte jetzt einmal dein Gerät neu und gebe erneut in dein Terminal \textit{brew help} ein. Jetzt sollte keine Fehlermeldung mehr auftauchen und du solltest die wichtigsten Befehle angezeigt bekommen, wie in dem Terminal rechts.\vspace{2.5mm}\\
+    Falls dies nicht der Fall ist, überprüfe zunächst, ob deine \textit{.zprofile} Datei korrekt aussieht, indem du folgenden Befehl ausführt, um sie zu öffnen:
+\begin{lstlisting}[style=konsole]
+open -a TextEdit .zprofile
+\end{lstlisting}
+    In dieser Datei solltest du folgendes angezeigt bekommen:
+\begin{lstlisting}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+\end{lstlisting}
+    Wenn dies nicht der Fall ist, kopiere die Zeile in die Datei und speichere diese und starte dein Gerät erneut.
+    \end{minipage}\hfill
+    \begin{minipage}{0.47\textwidth}
+\begin{lstlisting}[style=konsole]
+% brew help
+Example usage:
+  brew search TEXT|/REGEX/
+  brew info [FORMULA|CASK...]
+  brew install FORMULA|CASK...
+  brew update
+  brew upgrade [FORMULA|CASK...]
+  brew uninstall FORMULA|CASK...
+  brew list [FORMULA|CASK...]
+
+Troubleshooting:
+  brew config
+  brew doctor
+  brew install --verbose --debug FORMULA|CASK
+
+Contributing:
+  brew create URL [--no-fetch]
+  brew edit [FORMULA|CASK...]
+
+Further help:
+  brew commands
+  brew help [COMMAND]
+  man brew
+  https://docs.brew.sh
+        \end{lstlisting}
+    \end{minipage}
+    \vspace{2mm}\\
+Probiere nun erneut, ob du mit dem Befehl \textit{brew help} keine Fehlermeldung und die richtige Ausgabe bekommst.
+    \item Jetzt startet die eigentliche Installation \- und danke Homebrew geht die echt schnell.\\
+    Kopiere einfach folgenden Befehl (zur Installation der neusten Python-Version, sowie den benötigten Libraries) in dein Terminal:
+\begin{lstlisting}[style=konsole]
+% brew install python3 numpy scipy python-matplotlib
+\end{lstlisting}
+    Wenn du Zeit sparen möchtest, kannst du ein weiteres Terminal-Fenster öffnen (mit Rechtsclick auf das Terminal-Symbol im Dock und dann \textit{New Window} (bzw. \text{Neues Fenster} auswählen). Du kannst aber auch warten, bis der vorherige Befehl vollständig ausgeführt wurde. Füge nun folgenden Befehl (zur Installation von VSCodium) in dein Terminal:
+\begin{lstlisting}[style=konsole]
+% brew install --cask vscodium
+\end{lstlisting}
+    \item Als letztes testen wir, ob die Installation erfolgreich war. Dafür geben wir erneut \textit{which python3} ins unser Terminal ein.\\
+    Die Ausgabe sollte jetzt folgendermaßen aussehen:
+\begin{lstlisting}[style=konsole]
+% which python3
+/opt/homebrew/bin/python3
+\end{lstlisting}
+\end{enumerate}
+
+\subsubsection{Installation mit Anaconda}
+\todo[]{Anaconda Installation hinzufügen?}
+
+\subsection{VSCodium einrichten}
+
+\section{Grundbegriffe der Programmierung}
+\subsection{Funktion, Parameter \& Rückgabewert}\label{prog-basics:funktion} 
+Eine \textbf{Funktion} ist eine Zusammenfassung von Anweisungen. Diese Funktion ist beliebig oft aufrufbar. Sie hat einen Namen, einen Parameter (auch Übergabewert genannt) und einen Rückgabewert. Diese können aber auch leer sein.\\
+Betrachten wir als erstes Beispiel eine mathematische Funktion: $f: \mathbb{R} \to \mathbb{R} $; $f(x) = x^2$. Dann lässt sich diese so als Code schreiben:
+\begin{lstlisting}[style=py]
+def f(x):
+    return x**2
+\end{lstlisting}
+Dabei ist $x$ der Parameter und $x**2$, was die Python-Schreibweise für $x^2$ ist, der Rückgabewert unserer Funktion.\\
+Ein anderes Beispiel wäre eine Funktion, die "Hello World" ausgibt:
+\begin{lstlisting}[style=py]
+def helloWorld():
+    print("Hello World")
+    return 
+helloWorld() #so wird die Funktion aufgerufen
+\end{lstlisting}
+Wenn man diese Funktion aufruft, würde in der Konsole ein "Hello World" erscheinen. Die Parameter und der Rückgabewert der Funktion sind allerdings leer.\\
+Die Raute leitet dabei einen Einzeilen Kommentar ein. Das heißt, alles was hinter dieser Raute in der Zeile steht wird nicht ausgeführt.\\
+Eine Funktion kann natürlich auch mehrere Parameter und Rückgabewerte haben. Die Funktion $g: \mathbb{R} \times \mathbb{R} \to \mathbb{R}$; $g(x,y) = x \cdot y$ würde sich so schreiben lassen:
+\begin{lstlisting}[style=py]
+def g(x,y):
+    return x*y
+\end{lstlisting}
+
+\subsection{Variable \& Datentypen}\label{prog-basics:variable-datentypen}
+Eine Variable hat einen Namen, einen Datentyp und ggf. einen Startwert.
+Wir können erst mal folgende Datentypen unterscheiden: \vspace{3mm}\\
+\bbf{Boolean:} Dies ist ein Datentyp, der genau zwei verschiedene Werte haben kann: True oder False. Demnach hier eine vollständige Liste an Beispielen:
+\begin{lstlisting}[style=py]
+bool1 = True
+bool2 = False
+\end{lstlisting}\vspace{3mm}
+\bbf{Integer:} Ein Integer ist ein ganzzahliger Wert, ungenau ausgedrückt die ganzen Zahlen $\mathbb{Z}$. Der Vergleich hinkt ein bisschen, da die Darstellung ab einer bestimmten Größe schwierig wird. Genau genommen ist ein Integer eine ganze Zahl in dem Intervall $[-2^{63}, 2^{63}-1]$, wenn man standardmäßig von einem 64-bit Integer ausgeht. (Was das ist und wieso das so ist, werdet ihr in CompMath I lernen.) Für den Fall, dass doch größere Zahlen benötigt werden, gibt es allerdings noch Datentypen wie long Integer, in dem mehr Stellen gespeichert werden können.\\
+Beispiele sind für Integer sind also:
+\begin{lstlisting}[style=py]
+int1 = 1
+int2 = -50
+int3 = 1397
+\end{lstlisting}\vspace{3mm}
+\bbf{Float:} Variablen vom Datentyp Float sind Kommazahlen, oder eher Gleitkommazahlen, d.h. grob gesagt eine annähernde Darstellung einer reellen Zahl. Genaueres dazu erfahrt ihr auch in CompMath I.\\
+Beispiele für Floats sind dann:
+\begin{lstlisting}[style=py]
+float1 = 67.2
+float2 = 3.14159265359
+float2 = 2.0
+float3 = 1.72e+3 #=1720.0
+float4 = 7e-4 #=0.0007
+\end{lstlisting}
+Standard Floats können gespeichert werden in einem Bereich von $\pm 2.2250738585072014e-308$ bis $\pm 1.7976931348623157e+308$, wobei Bereich eigentlich irreführend ist, da wir bei Zahlen mit zu vielen Nachkommastellen die Zahl eigentlich nur approximieren können. Dabei wird die Gleitkommadarstellung verwendet. Wie genau diese funktioniert, erfahrt ihr in CompMath I.\vspace{3mm}\\
+\bbf{String:} Ein String ist eine Zeichenkette. \\
+In Python wird diese in Anführungszeichen gesetzt, also:
+\begin{lstlisting}[style=py]
+string1 = "Hello World"
+string2 = 'Hello World'
+\end{lstlisting}\vspace{3mm}
+\bbf{List:} Eine Liste ist eine geordnete Sammlung von Elementen.
+\begin{lstlisting}[style=py]
+list1 = [1,2,3,4]
+list2 = [3.7, 2.9, 5.3]
+list3 = [True, False]
+list4 = [True, 1, 3.4, 'Hallo']
+\end{lstlisting}
+Wie man in den Beispielen sieht, kann eine Liste (in Python) verschiedene Datentypen enthalten. Dazu dürfen sich die Elemente doppeln, sind veränderbar, es kann also der Wert einzelner Elemente geändert werden und es können welche hinzugefügt und gelöscht werden. Außerdem hat jedes Element einen Index. Dieser beginnt bei 0.\\
+Eine besonderheit in Python ist, dass Strings quasi Listen sind, im Sinne von, dass man auf ihnen die gleichen Operatoren ausführen kann. Mehr dazu bei den Listenoperatoren. \vspace{3mm}\\
+Es gibt natürlich noch viele weitere Datentypen in Python. Im dritten Teil werdet ihr auch noch die Numpy-Arrays kennen lernen. Die je nachdem wir man sie initialisiert, d.h. jenachdem welchen "Wert" bzw. eher Form man ihnen zuweist, eher mit einem Vektor oder einer Matrix vergleichbar sind.\\ 
+Das sind aber schon so gut wie alle vorerst relevanten Datentypen, die ihr in den nächsten Semestern brauchen werdet. Irgendwann könntet ihr noch den Datentypen Dictionary oder komplex begegnen. Ersteres ist eine geordnete Sammlung von Datenwerten in Paaren und zweiteres ein Datentyp um komplexe Zahlen darzustellen.\\ Es ist vielleicht gut die Existenz dieser Datentypen im Hinterkopf zu behalten.\\
+In vielen Programmiersprachen muss man den Datentyp einer Variable mit angeben. Dies ist in Python nicht der Fall.
+
+
+\subsection{Operatoren}\label{prog-basics:operatoren}
+Operatoren sind eigentlich auch nur Funktionen, die manchmal eine 'ungewöhnliche' Notation haben.
+Zunächst lassen sich Operatoren in zwei Kategorien unterteilen:\\
+\begin{itemize}
+    \item \bbf{Unäre Operatoren} haben nur einen Operanden. Ein typisches Beispiel dafür ist die Negation.
+    \item  \bbf{Binäre Operatoren} haben zwei Operanden. Ein Beispiel dafür wäre die Addition, Subtraktion oder Multiplikation von zwei Zahlen.
+\end{itemize}
+Zusätzlich kann man die Operatorenschreibweise auch noch unterteilen:
+\begin{itemize}
+    \item Bei \bbf{Präfix}-Operatoren wird der Operator vor den Operanden  geschrieben. Ein Beispiel dafür die Negation $\neg x$.
+    \item Bei \bbf{Infix}-Operatoren wird der Operator in die Mitte der beiden Operanden geschrieben. Beispiele dafür sind die Addition $x + y$, oder das logische und $x \land y$.
+    \item \bbf{Postfix}-Operatoren schreiben den Operator hinter den Operanden. Ein Beispiel, was wir gleich noch genauer kennen lernen werden, ist das aufrufen des $i$-ten Elements einer liste listenname[i].
+\end{itemize}
+
+
+Wir können die Operatoren aber noch weiter unterteilen und zwar in \bbf{Vergleichsoperatoren}, \bbf{logische Operatoren}, \bbf{arithmetische Operatoren} und \bbf{Listenoperatoren}, wobei die Namen wahrscheinlich selbsterklärend sind.\\
+Folgende Operatoren gibt es in Python:\\
+
+\newcolumntype{g}{>{\color{FUblue}}c}
+\FloatBarrier
+\begin{table}[htb]
+\begin{tabular}{|g|lll|lll|}
+\rowcolor{FUblue}
+ & \multicolumn{3}{l}{\tbf{unär}} & \multicolumn{3}{l}{\tbf{binär}}\\
+\multirow{6}{*}{\begin{tabular}[c]{@{}l@{}} Vergleichs-\\ operatoren\end{tabular}} & & & & == & Gleichheit & \begin{tabular}[c]{@{}l@{}}Boolean, Integer,\\ Float, List, String\end{tabular} \\
+& & & & != & Ungleichheit & \begin{tabular}[c]{@{}l@{}}Boolean, Integer,\\ Float, List, String\end{tabular} \\
+& & & & \textless{} & kleiner als & \begin{tabular}[c]{@{}l@{}}Integer, Float,\\ List, String\end{tabular}\\
+& & & & \textgreater{} & größer als & \begin{tabular}[c]{@{}l@{}}Integer, Float,\\ List, String\end{tabular}\\
+& & & & \textless{}= & kleiner gleich  & \begin{tabular}[c]{@{}l@{}}Integer, Float,\\ List, String\end{tabular}\\
+& & & & \textgreater{}= & größer gleich & \begin{tabular}[c]{@{}l@{}}Integer, Float,\\ List, String\end{tabular}\\ \hline
+\multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}logische \\ Operatoren\end{tabular}} & not & Negation & Boolean & or & oder & Boolean\\
+& & & & and & und & Boolean \\ \hline
+\multirow{7}{*}{\begin{tabular}[c]{@{}l@{}}arithmetische\\ Operatoren\end{tabular}} & + & ändert nichts & Integer, Float & + & Addition & Integer, Float\\
+& - & \begin{tabular}[c]{@{}l@{}}Kehrt das \\ Vorzeichen um\end{tabular} & Integer, Float & - & Subtraktion & Integer, Float\\
+& & & & * & Multiplikation & Integer, Float\\
+& & & & ** & Power & Integer, Float\\
+& & & & // & \begin{tabular}[c]{@{}l@{}}ganzzahlige\\ Division\end{tabular} & Integer, Float\\
+& & & & \% & Modulo & Integer\\
+& & & & / & Division & Float\\ \hline
+\multirow{4}{*}{\begin{tabular}[c]{@{}l@{}}Listen-\\ operatoren\end{tabular}} & {[}i{]} & i-te Stelle & List, String & + & Verkettung & List, String\\
+& & & & * & Wiederholung & List, String\\
+& & & & {[}i:j{]} & \begin{tabular}[c]{@{}l@{}}Teilliste i bis\\ j-te Stelle\end{tabular} & List, String\\
+& & & & in & \begin{tabular}[c]{@{}l@{}}Test auf\\ Enthalten-sein\end{tabular} & List, String  \\ \hline
+\end{tabular}
+\caption{Übersicht der wichtigsten Operatoren}
+    \label{tab:overview-operatoren}
+\end{table}
+\FloatBarrier
+Für viele dieser Operatoren mag es sehr intuitiv sein, wie diese funktionieren, z. B.:
+\begin{lstlisting}[style=py]
+int1 = 1 + 3
+int2 = 5 // 2 # = 2
+float1 = 5 / 2 # = 2.5
+bool1 = 4 != 3 # = True
+bool2 = 52 < 5 # = False
+\end{lstlisting}
+Etwas unintuitiver kann es am Anfang bei den Listenoperatoren sein. Wichtig dabei ist, zu beachten, dass wir anfangen, bei Null zu zählen.\\
+Und auch, wenn es erst mal etwas komisch wirkt, dass die Listenoperatoren sich auch auf Strings anwenden lassen, hilft es, sich einfach vorzustellen, dass Strings auch nur eine Liste von einzelnen Zeichen sind.
+\begin{lstlisting}[style=py]
+list1 = [True, 1, 3.4, 'Hallo']
+list1[2] #3.4
+String1 = 'Hello'
+String2 = 'World'
+String3 = String1 + String2 # = 'Hello World'
+String3[4] # = 'l' 
+String4 = 3*String1 # = 'HelloHelloHello'
+\end{lstlisting}
+\subsubsection{Indizierung einer Liste}\label{prog-basics:operatoren-indiz-liste}
+Ein besonders wichtiger Operator, ist das Zugreifen auf bestimmte Elemente einer Liste.\\
+Wichtig dabei ist, dass man immer daran denkt, dass in Python eine Liste \bbf{0-Indiziert} ist, d.h. wir fangen an bei 0 zu zählen.\\
+Beispiel:
+\begin{lstlisting}[style=py]
+my_list = [1,3,5,7,9]
+my_list[0] #1
+my_list[1] #3
+\end{lstlisting}
+Man kann Listen auch 'slicen', also Teile davon ausgeben.\\
+Der Slice-Operator ist folgendermaßen aufgebaut: \bbf{listenname[start:stop:step]}\\
+Alle dieser Parameter sind Integer die alle \bbf{optional} sind. D.h. wenn man sie nicht angibt, gibt es einen Defaultwert der angenommen wird.\\
+Bei start ist es 0, stop ist es die länger des Liste und step hat den Defaultwert 1.\\
+Dieser Operator wird spätestens sehr wichtig, wenn man anfängt mit Matrizen zu arbeiten und kann uns jetzt auch schon dabei helfen zu verstehen, wie Listen in Python indiziert werden:
+\begin{lstlisting}[style=py]
+my_list = [1,3,5,7,9]
+my_list[1:3] #[3,5]
+my_list[1:] #[3,5,7,9]
+my_list[0:5] #[1,3,5,7,9]
+my_list[5] #IndexError: list index out of range
+\end{lstlisting}
+Die Art und Weise welche Elemente der Liste zurückgegeben werden scheint manchmal reicht unintuitiv zu sein: Wieso wird wenn man das 1-te bis 3-te Element haben möchte nur das 1-te und 2-te ausgegeben? Und eigentlich ist es ja auch schon komplett unintuitiv, dass 2-te Element das 1-te zu nennen.\\
+\begin{floatingfigure}{0.5\textwidth}
+\includegraphics[width=0.45\textwidth]{img/ListenKommaTrick.jpeg}
+\caption{Veranschaulichung Indizes einer Liste}
+    \label{fig:listen-komma-trick}
+\end{floatingfigure}
+Wann welche Elemente einer Liste zurückgegeben werden, kann man sich gut veranschaulichen, in dem man statt die Elemente zu zählen die Kommas zählt (s.h. Bild):
+Also, dass my\_list[1] das Element nach dem ersten Komma zurückgibt, also die 3. Demnach gibt my\_list[1:3] die Elemente zwischen dem 1-ten und 3-ten Komma zurück. my\_list[0:5] gibt alle Elemente zwischen dem 0-ten und 5-ten Komma zurück, also die komplette Liste.\\
+my\_list[5] dagegen sollte das Element nach dem 5-ten Komma zurück geben. Nach dem 5-ten Komma gibt es aber kein weiteres Element mehr, weshalb man in dem Fall eine Fehlermeldung bekommt.
+\subsubsection{Modulo}\label{prog-basics:operatoren-modulo}
+Die Division mit Rest bzw. Modulorechnung kennen einige bestimmt schon. Aber da man es beim Programmieren häufig benötigt und ihr auch im Theorieteil von CoMa I davon nicht verschont bleibt, zum Beispiel beim Umrechnen von Zahlen in verschiedene Zahlensysteme, sollen hier noch mal alle auf den gleichen Stand gebracht werden:\\
+Modulo ist, wie oben in der Tabelle schon steht, eine arithmetische Operation. Diese gibt uns den Rest der ganzzahligen Division zurück. Hier ein paar Beispiele:\\
+\begin{align*}
+    &10 \text{ mod } 4 = 2\text{, da } 10 // 4 = 2 (\text{Rest } 2)\\
+    &53 \text{ mod } 10 = 3\text{, da } 53 // 10 = 5 (\text{Rest } 3)\\
+    &24 \text{ mod }  2 = 0\text{, da } 24 // 2 = 12 (\text{Rest } 0)
+\end{align*}
+Auch wenn es oben in der Tabelle anders steht, lässt sich in Python der Modulooperator auch mit Float-Zahlen verwenden. Dass dies möglich ist, wurde bewusst weggelassen, denn auch wenn es theoretisch gesehen erst mal gar nicht so sinnlos klingen mag, gibt es, wenn man mit Computern arbeitet, aber einen wichtigen Aspekt, der die Modulorechnung für Floats unbrauchbar machen kann: Rundungsfehler.\\
+Nehmen wir uns eine reelle Zahl, z. B. $\pi$, dann sollte $3 \cdot \pi\text{ mod }\pi = 0$ sein.\\
+Wir wollen testen, ob eine Zahl ein Vielfaches von $\pi$ ist, und definieren uns eine Variable mit den ersten zehn Nachkommastellen. Überprüfen wollen wir das mit der Approximation von $\pi$, die uns Python zur Verfügung stellt.
+\begin{lstlisting}[style=py]
+import math
+mypi = 3.1415926536
+print(100*mypi % math.pi) 
+\end{lstlisting}
+Die Ausgabe ist dann nicht 0:
+\begin{lstlisting}[style=konsole]
+1.020694639919384e-09
+\end{lstlisting}
+Ihr werdet in CoMa noch sehr viel über Rundungsfehler anderer arithmetischer Operationen erfahren, weswegen wir das auch nicht vorweg nehmen werden. Nur vor allem bei der Modulorechnung ist es wichtig, dies von Anfang an im Hinterkopf zu behalten.\\
+In den nächsten beiden Kapiteln werden wir uns mit Kontrollstrukturen beschäftigen. Kontrollstrukturen sind dazu da, um den Ablauf eines Programmes zu steuern. Man kann dabei zwei Arten von Kontrollstrukturen unterscheiden: Fallunterscheidungen und Schleifen.
+
+\subsection{Fallunterscheidung}\label{prog-basics:fallunterscheidung}
+Wozu Fallunterscheidungen grob da sind, lässt sich, glaube ich, am Namen erkennen.
+Für simple Unterscheidungen kann man einfach mit \bbf{If-else-Anweisungen} arbeiten:
+\begin{itemize}
+    \item \bbf{if}: Eine if-Anweisung besteht aus einer Bedingung und einem Codeblock mit Anweisungen, der, wenn diese Bedingung wahr ist, ausgeführt wird.
+    \item \bbf{else}: Eine else-Anweisung wird ausgeführt, wenn keine andere Bedingung wahr ist.
+    \item \bbf{elif}: Kurzform für else if. Dies ist ein else, was erneut an eine Bedingung geknüpft ist, bevor der zugehörige Code-Block ausgeführt wird. Dadurch lassen sich Verschachtelungen vermeiden.
+\end{itemize}
+Um mal ein mathematisches Beispiel zu geben:\\
+Wir haben die Fallunterscheidung $ f(x) = \left\{
+\begin{array}{ll}
+1 & x \geq 0 \\
+0 & \, \textrm{sonst} \\
+\end{array}
+\right.$\\
+Diese lässt sich dann in Python so ausdrücken durch
+\begin{lstlisting}[style=py]
+def f(x):
+    if x >= 0:
+        return 1
+    else:
+        return 0
+\end{lstlisting}
+Speziell in Python kommen dabei noch die conditional expressions hinzu, welche im zweiten Teil des Crashkurses erklärt werden.
+Es gibt zwar noch weitere Formen der Fallunterscheidung, diese werden aber erst mal für euch nicht weiter relevant sein.
+
+\subsection{Schleifen}\label{prog-basics:schleifen}
+Eine Schleife besteht genauso wie eine if-Anweisung aus einer Bedingung und einem Code-Block. Der große Unterschied besteht jedoch darin, dass dieser Code-Block so lange ausgeführt wird, bis eine Abbruchbedingung eintritt.\\
+In Python unterscheiden wir zwischen zwei Arten von Schleifen: der For-Schleife und der While-Schleife.
+
+\subsubsection{For-Schleife}\label{prog-basics:schleifen-for}
+Die allgemeine Syntax der For-Schleife lässt sich folgendermaßen beschreiben:
+\begin{lstlisting}[style=py]
+for Variable in iterierbares-Objekt:
+    ... Code-Block ...
+\end{lstlisting}
+Wenn wir zum Beispiel einmal einzeln alle Elemente einer Liste printen wollen, können wir das so machen:
+\begin{lstlisting}[style=py]
+list = [1,2.5,'Hallo',False]
+for x in list:
+    print x
+\end{lstlisting}
+In CoMa, aber auch in der Programmierung im Allgemeinen, wird man For-Schleifen häufig benutzen, um über einen bestimmten Zahlenabschnitt zu iterieren.\\
+Das könnt ihr, ohne in diesem Moment zu sehr ins Detail zu gehen, mit der range()-Funktion:
+\begin{lstlisting}[style=py]
+for i in range(1,9):
+    print i
+\end{lstlisting}
+Die Ausgabe ist dann:
+\begin{lstlisting}[style=konsole]
+1
+2
+3
+4
+5
+6
+7
+8
+\end{lstlisting}
+Wie die Funktion genau funktioniert, erfährt ihr im zweiten Part.\\
+
+\subsubsection{While-Schleife}\label{prog-basics:schleifen-while}
+\todo[]{Kürze do While Teil}
+While-Schleifen funktionieren so, dass sie ihre Anweisungen bzw. den Code-Block so lange ausführen, wie die Bedingung, an die sie geknüpft sind, wahr ist. Das so zu sagen, klingt für jeden Programmierer erst mal richtig, ist, wenn man es ganz genau nehmen will, aber vielleicht doch etwas zu leicht ausgedrückt. Denn wenn man das so formuliert, würde das heißen, dass die Schleife sofort abbricht, sobald die Bedingung nicht mehr wahr ist. Es kommt aber auf den Zeitpunkt der Überprüfung an.\\
+Dabei lassen sich While-Schleifen in zwei Kategorien unterteilen: While-do-Schleifen und Do-while-Schleifen. In Python gibt es aber nur erstere.\\
+Hier ein Beispiel für eine Schleife. Das Programm gibt solange "Hallo" aus, bis x nicht mehr kleiner 5 ist.
+\begin{lstlisting}
+x = 0
+while x < 5:
+    print("Hallo")
+    x = x + 1
+\end{lstlisting}
+Der größte Unterschied zwischen einer For- und einer While-Schleife für den Computer ist, dass die Anzahl der Durchläufe einer for-Schleife bereits vorher bekannt ist, bei einer While-Schleife allerdings nicht.\\
+Bei einer For-Schleife wird entweder über eine Liste oder ein listenähnliches Objekt (wie die range()-Funktion) iteriert. Die Länge dieser steht beim Aufruf der Schleife fest und kann nicht mehr so geändert werden, dass dies von der For-Schleife verwendet werden kann. Damit ist gemeint, man kann die Liste zwar nach dem Start der For-Schleife ändern, aber diese Änderungen werden nicht mehr auf diese For-Schleife übertragen werden.\\
+Bei einer While-Schleife hingegen, kann der 'flow' beliebig ablaufen. Deshalb sollte man immer darauf achten, dass ab einen bestimmten Punkt die Bedinung nicht mehr erfüllt ist, da man sonst eine unendlich-Schleife startet. (Falls ihr das jetzt ausprobieren wollt, in der Regel kann man diese mit Strg bzw. Cmd + C wieder abbrechen)\\
+Man kann eine Schleife übrigens nicht nur mit der Nichterfüllung der Schleifenbedingung oder dem Ende der Liste unterbrechen: Es gibt Statements in Python, mit denen ihr den Ablauf weiter beeinflussen könnt, auf welche wir später noch eingehen.
+
+\subsection{Input \& Output eines Programmes}\label{prog-basics:input-output}
+Der Input und Output eines Programmes sind, wie die Namen schon sagen, die Eingabe, welche wir dem Programm übergeben, und die Ausgabe, die uns das Programm zurückgibt. Bisher war die Ausgabe, die wir hatten, immer in Textform im Terminal mit der Funktion print() erzeugt. Das ist aber bei Weitem nicht die einzige Form eines Outputs, die wir haben können. Man kann z. B. den Text auch in eine Datei schreiben, Plots zum Beispiel in Form von Bildern zurückgeben und noch vieles mehr. Wie das funktioniert, werdet ihr auch im letzten Kapitel zu Matplotlib lernen.\\
+Damit ihr aber auch wisst, wie ihr Dinge in eurem Programm eingeben könnt, möchten wir euch jetzt die \bbf{input()-Funktion} zeigen.\\
+Diese Funktion bekommt einen Parameter \bbf{prompt} übergeben, welcher der String ist, der vor der Eingabe angezeigt werden soll.\\
+Um die Eingabe abzuspeichern, müssen wir diese als Variable speichern:
+\begin{lstlisting}[style=py]
+name = input('Wie lautet dein Name: ')
+print('Hallo ' + name)
+\end{lstlisting}
+Die Ausgabe sieht dann so aus:
+\begin{lstlisting}[style=konsole]
+Wie lautet dein Name: Bob
+Hallo Bob
+\end{lstlisting}
+Die Eingabe wird immer als String gespeichert.\\
+Es gibt noch andere Möglichkeiten, wie ihr eurem Programm Argumente übergeben könnt, und zwar mit \bbf{Command Line Arguments}.\\
+Da das etwas verwirrend sein kann am Anfang und ihr das erst mal auch gar nicht in CoMa I zwingend braucht, findet ihr dazu was im Anhang.
+\subsection{Iterative und rekursive Programmierung}\label{opt:iterativ-rekursiv}
+\noindent Zum Abschluss von diesem Part werden wir uns Rekursion angucken. Rekursion ist im Gegensatz zu dem, was wir uns bisher angeguckt haben, kein 'Bestandteil' einer Programmiersprache, sondern eine Art und Weise, zu programmieren.\\
+Bislang waren alle Beispiele, die wir uns angeguckt haben, iterativ programmiert. Doch was genau heißt das überhaupt?
+\bbf{Iteration} ist das lateinische Wort für Wiederholung. Im Bezug auf die Programmierung heißt das, dass eine mehrfache Ausführung von Funktionen stattfindet oder es mehrere Anweisungen gibt. Dies wird dann durch Schleifen realisiert und mithilfe einer Abbruchbedingung beendet.\\
+\bbf{Rekursion} ist das lateinische Wort für zurücklaufen. Man spricht von Rekursion, wenn sich eine Funktion immer wieder selbst aufruft, bis eine Abbruchbedingung eintritt.\\
+Zur Veranschaulichung nehmen wir die Fakultät $n!$:\\
+\begin{lstlisting}
+def fak_iterativ(n):
+    res = 1
+    for i in range(1,n+1):
+        res = res*i
+    return res
+
+def fak_rekursiv(n):
+    if n == 0:
+        return 1
+    else:
+        return n*fak_rekursiv(n-1)
+\end{lstlisting}
+Um das Prinzip besser zu verstehen, kann es helfen, die verschiedenen Funktionen auf dem Papier anhand von einer konkreten Zahl einmal durchzurechnen.\\
+Grundsatzlich gilt: Jede rekursive Lösung eines Problems lässt sich iterativ umsetzen und jede iterative Lösung lässt sich auch rekursiv umsetzen. Was sinnvoller ist, lässt sich dabei nicht so einfach sagen, da es dabei nicht nur auf das Problem ankommt, sondern auch auf die Anforderungen, die man selbst an die Lösung hat. Iterative Lösungen bieten zum Beispiel häufig den Vorteil, dass sie besser performen. Rekursion kann, auch wenn es am Anfang manchmal schwieriger zu verstehen ist, deutlich übersichtlicher sein und kommt häufig auch mit weniger Quellcode aus, ist allerdings auch speicherintensiver.\\
+
+
+\section{Python-Basics}
+\subsection{Ausführen des Python-Codes}\label{py-basics:ausfuehren}
+Bevor wir uns die Python-Syntax angucken, gucken wir uns an, wo die überhaupt ausgeführt werden kann. Dafür gibt es zwei Möglichkeiten: in der Command Line oder in einer Datei.\\
+Für die erste Variante brauchen wir nur unsere Konsole. Um Python zu öffnen, geben wir python3 in diese ein. Das sieht dann folgendermaßen aus:
+\begin{lstlisting}[style=konsole]
+$ python3
+Python 3.9.7 (default, Oct 12 2021, 22:38:23) 
+[Clang 13.0.0 (clang-1300.0.29.3)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+\end{lstlisting}
+Darin können wir dann Python-Code ausführen:
+\begin{lstlisting}[style=konsole]
+>>> print('Hallo')
+Hallo
+>>> 21 + 42
+63
+\end{lstlisting}
+Um Python dann wieder zu verlassen, können wir quit() in die Konsole eingeben.
+Die andere Möglichkeit ist, eine Datei zu erstellen mit der Endung '.py'. In diese Datei schreibt ihr dann euren Quellcode. Ausführen könnt ihr diesen dann, indem ihr in VSCode auf das Dreieck in der oberen rechten Ecke geht oder indem ihr in der Konsole 'python3 /Pfad/zur/datei.py' eingebt.\\
+Wenn ihr im gleichen Verzeichnis wie euer Programm Python startet, könnt ihr außerdem direkt einzelne Funktionen aufrufen:
+\begin{lstlisting}[style=konsole]
+>>> import dateiname
+>>> dateiname.funktionsname(parameter)
+... Output ...
+\end{lstlisting}
+
+\subsection{Syntax}\label{py-basics:syntax}
+Die Python-Syntax ist vor allem bekannt dafür, Pseudo-Code sehr ähnlich zu sein. Die Syntax ist also sehr intuitiv und kommt ohne viele Klammern aus. Dafür ist es wichtig, die einzelnen Anweisungen richtig einzurücken.\\
+Folgender Code wäre korrekt:
+\begin{lstlisting}[style=py]
+for i in range(0,5):
+    print(i)
+\end{lstlisting}
+Dagegen würde folgendes nicht funktionieren bzw. sogar eine Fehlermeldung geben:
+\begin{lstlisting}
+for i in range(0,5):
+print(i)
+\end{lstlisting}
+Wie viel ihr einrückt, ist euch überlassen, wichtig ist, dass ihr es tut.\\
+Wie man Variablen initialisiert, also den Wert zuweist, funktioniert in Python, wie wir im ersten Part gesehen haben, auch sehr intuitiv.\\
+Es gibt jedoch ein paar Schreibweisen, die nicht genauso in jeder anderen Programmiersprache funktionieren.
+Eine wären die Mehrfachzuweisungen. Statt
+\begin{lstlisting}[style=py]
+a = 5
+b = 3.1415
+c = 'Hallo Welt'
+\end{lstlisting}
+kann man auch Folgendes machen:
+\begin{lstlisting}[style=py]
+a, b, c = 5, 3.1415, 'Hallo Welt'
+\end{lstlisting}
+Wenn man verschiedenen Variablen den gleichen Wert zuweisen möchte, kann man das außerdem so machen:
+\begin{lstlisting}[style=py]
+a = b = c = 1
+a,b,c = 1
+\end{lstlisting}
+Wichtig ist dabei zu erwähnen, das bei der ersten Variante auf den gleichen Speicherplatz verwiesen wird. Bei Speicherplatz schonenden Datentypen wie Integern wird dies in der Regel noch kein Problem darstellen. Wenn wir uns später aber Numpy-Arrays angucken, hat die erste Schreibweise die Konsequenz, dass bei einer Änderung von b, auch a und c geändert werden.\\
+Deshalb ist die zweite Schreibtweise zu bevorzugen. \vspace{3mm}\\
+Wenn man programmiert, wird man häufig etwas wie
+\begin{lstlisting}[style=py]
+xnum = xnum + 1
+xnum = xnum * 2
+xnum = xnum - 1
+xnum = xnum / 2
+\end{lstlisting}
+schreiben müssen. Aber um euren Fingern diese unzumutbare Tipparbeit zu ersparen, gibt es dafür folgende kürzere Variante:
+\begin{lstlisting}[style=py]
+xnum += 1
+xnum *= 2
+xnum -= 1
+xnum /= 2
+\end{lstlisting}
+Bei der Typzuweisung gibt es in Python jedoch noch eine spezielle Besonderheit:
+
+\subsection{Compiler vs. Interpreter}\label{py-basics:compiler-interpreter}
+An der Stelle wird es kurz ein bisschen technisch, denn wir gucken uns an, wie unser Computer überhaupt mit einem Programm-Code bzw. Source-Code umgeht. Dies ist allerdings sehr relevant um zu verstehen, wie Datentypen in Python einer Variable zugewiesen werden und um allgemein besser zu verstehen wie bestimmte Fehlermeldungen zustande kommen können.\\
+Bei Umgang des Computers mit dem Source-Code gibt es zwei Möglichkeiten:\\
+Entweder wird der Code mit einem \bbf{Compiler} ausgeführt. In dem Fall wandelt der Compiler den kompletten Source Code (bei kleinen Programmen wie wir sie schreiben in der Regel eine Datei) in Machine Code um. Also eine Sprache, die der Computer leicht lesen kann. Diesen Machine Code kann man dan ausführen.\\
+Die andere Möglichkeit ist die Verwendung eines \bbf{Interpreters}. In diesem Fall wird der Source-Code Zeile für Zeile gelesen und sofort ausgeführt. Python verwendet einen Interpreter.\\
+Das wichtigste was man sich daraus mitnehmen muss, ist wann Fehler erkannt werden:\\
+Bei einem Compiler fällt ein Fehler beim kompilieren auf. Der Machine Code kann nicht entstehen und somit kann nichts von dem Source Code ausgeführt werden.\\
+Beim Interpreter dagegen kann wegen der zeilenweise Ausführung das Programm solange ausgeführt werden, bis dem Interpreter ein Fehler auffällt.\\
+Wichtig ist auch, dass beachtet wird wann man Funktionen definiert: Bei einem Compiler reicht es, wenn die Funktion irgendwo im Programm definiert ist. Wenn bei einem Interpreter aber ein Funktionsaufruf auftaucht, der weiter 'oben' im Programm definiert wurde, dann gilt die Funktion als nicht definiert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{img/CompilervsInterpreter.jpeg}
+\caption{Compiler vs. Interpreter}
+\label{fig:compiler-interpreter}
+\end{figure}
+
+\subsection{Dynamische Typisierung}\label{py-basics:dynamische-typisierung}
+In den meisten Programmiersprachen, zum Beispiel in C, findet die Typprüfung statisch, d. h. während der Kompilierung statt. In Python ist das anders, dort findet die Typisierung dynamisch, also während der Laufzeit statt.\\
+In der Praxis bedeutet das, dass man in Python im Gegensatz zu anderen Programmiersprachen nicht den Datentyp einer Variable mit angeben muss, sondern der Datentyp automatisch zugewiesen wird. Das klingt erst mal sehr einladend, sich nicht mit Datentypen und Typisierung in Python zu beschäftigen, aber spätestens nach dem ersten Fehler, der darauf zurückzuführen ist, werdet ihr euch sehr dankbar sein, wenn ihr es doch getan habt. Denn manchmal führt es auch zu Problemen:\\
+Das wahrscheinlich häufigste Problem entsteht durch die Typzuweisung bei Integer und Floats. Dabei gilt stets zu beachten: 3 hat den Datentyp Integer, 3.0 hat den Datentyp Float. Wenn ihr zum Beispiel eine For-Schleife habt, könnt ihr sagen:
+\begin{lstlisting}[style=py]
+for i in range(0,3):
+    print(i)
+\end{lstlisting}
+Aber Folgendes wirft einen Fehler aus:
+\begin{lstlisting}[style=py]
+for i in range(0,3.0):
+    print(i)
+\end{lstlisting}
+Um so was zu vermeiden, gibt es zum Glück Funktionen, die den Datentyp verändern können.\\
+Aber von Anfang an: Die Funktion, um den Datentyp auszugeben, heißt type().\\
+\begin{lstlisting}[style=py]
+print(type(3))
+print(type(4.3))
+print(type(1.99999))
+print(type('Hallo'))
+print(type([1, 2.5, 'Hallo']))
+\end{lstlisting}
+Die Ausgabe sieht dann folgendermaßen aus:
+\begin{lstlisting}[style=konsole]
+<class 'int'>
+<class 'float'>
+<class 'float'>
+<class 'str'>
+<class 'list'>
+\end{lstlisting}
+Falls ihr Anweisungen an die Bedingung knüpfen wollt, dass eine Variable einen bestimmten Datentypen hat, könnt ihr das folgendermaßen machen:
+\begin{lstlisting}[style=py]
+print(type(3) is int)
+print(type(4.1) is int)
+print(type([1, 2.5, 'Hallo']) is list)
+print(type(5) is not str)
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+True
+False
+True
+True
+\end{lstlisting}
+Wichtig bei der dynamischen Typisierung in Python ist, dass der Datentyp einer Variable sich verändern kann, ohne dass man ihn selbst aktiv ändert.\\
+Zum Beispiel:
+\begin{lstlisting}
+x = 3 #Datentyp von x: Integer
+x = x // 2 #Datentyp von x: Integer (da ganzzahldivision verwendet)
+x = x / 2 #Datentyp von x: Float
+x = x / 3 #Datentyp von x: Float
+\end{lstlisting}
+Das heißt, wir können Operatoren auf Integer andwenden, die eigentlich für Floats gedacht sind. Der Rückgabewert ist dann allerdings immer ein Float.\\
+Es kann passieren, dass wir Operatoren die Floats zurückgeben trotzdem verwenden müssen, aber letzendlich einen Integer brauchen. Für so einen Fall ist es möglich den Datentypen aktiv zu ändern. Dies wird als \bbf{type casting} bezeichnet.\\
+Um den Datentypen zu casten, nimmt man die Funktion mit dem Namen von eurem Ziel-Datentyp:
+\begin{lstlisting}[style=py]
+a, b, c, d = int(3.0), int(2.2), int(1.9999), float(5)
+print(a)
+print(type(a))
+print(b)
+print(type(b))
+print(c)
+print(type(c))
+print(d)
+print(type(d))
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+3
+<class 'int'>
+2
+<class 'int'>
+1
+<class 'int'>
+5.0
+<class 'float'>
+\end{lstlisting}
+Man kann sich natürlich denken, dass man nicht jeden Datentyp in jeden konvertieren kann. Wenn man versucht, einen String, der ein Wort enthält, in ein Integer zu konvertieren, gibt es eine Fehlermeldung.\\
+\subsection{Mehr zur Ablaufsteuerung}\label{py-basics:mehr-ablaufsteuerung}
+\paragraph{else bei Schleifen}
+In Python ist es möglich, für die Schleifenbedingung auch eine Else-Anweisung zu geben:
+\begin{lstlisting}[style=py]
+x = 1
+while x< 10:
+    print("x ist kleiner 10")
+    x += 3
+else:
+    print("x ist groesser 10")
+\end{lstlisting}
+Die Ausgabe dieses Programmes wäre dann:
+\begin{lstlisting}[style=konsole]
+x ist kleiner 10
+x ist kleiner 10
+x ist kleiner 10
+x ist groesser 10
+\end{lstlisting}
+\paragraph{break, continue \& pass}
+\todo[]{stiltechnische fraglichkeit erwähnen}
+Wie im ersten Part schon erwähnt, gibt es in Python auch noch andere Mittel, um den Programmablauf in einer Schleife zu steuern, als die Bedingung, an die sie gebunden ist.
+Dafür stellt Python zwei Statements zur Verfügung:
+\begin{itemize}
+    \item \bbf{break} gibt einem die Möglichkeit, eine Schleife vorzeitig zu unterbrechen, auch wenn die Bedingung, an die die Schleife eigentlich gebunden ist, noch nicht False geworden ist. Wichtig ist dabei, zu beachten, dass wenn man mithilfe von break eine Schleife abbricht, der dazugehörige Else-Block nicht ausgeführt wird.
+    \item Durch \bbf{continue} wird der aktuelle Schleifendurchlauf unterbrochen und es wird direkt beim nächsten Schleifendurchlauf wieder angesetzt.
+\end{itemize}
+Hier mal ein konkretes Beispiel: %TODO ähnlicher Effekt durch return
+\begin{lstlisting}[style=py]
+x = 0
+while x<=10:
+    if(x%2 != 0): #Pruefen ob x ungerade ist
+        x += 1
+        continue
+    if(x == 8):
+        break
+    print("x hat den Wert", x)
+    x += 1
+else:
+    print("x ist groesser 10")
+\end{lstlisting}
+Und so sieht die Ausgabe dann aus:
+\begin{lstlisting}[style=konsole]
+x hat den Wert 0
+x hat den Wert 2
+x hat den Wert 4
+x hat den Wert 6
+\end{lstlisting}
+\vspace{5mm}
+\noindent Das \bbf{pass}-Statement ist eine Anweisung die garnichts macht. Das mag erstmal sinnlos klingen, ist es aber garnicht. Denn normalerweise wenn man programmiert schreibt man nicht den ganzen Code runter und führt ihn aus. Wenn man das tun würde, würde man sehr lange Zeit damit verbringen alle Fehler im Code zu finden und am Ende funktioniert es doch irgendwo doch nicht so wie man es sich am Anfang gedacht hat und man muss alles nochmal neu schreiben.\\
+Also schreibt man nach und nach den Code und guckt ob die einzelnen Teile funktionieren. Dabei kann es natürlich vorkommen, dass man bestimmte Teile erst später implementieren will. Bestimmte Code-Blöcke in Python wegzulassen, würde allerdings einen Syntax-Fehler erzeugen. Dieses Beispiel funktioniert zum Beipiel nicht:
+\begin{lstlisting}[style=py]
+x=1
+while x <= 6:
+    if (x%2 != 0):
+    else:
+        print("x ist ungerade")
+    x += 1
+\end{lstlisting}
+Man würde folgende Fehlermeldung zurückbekommen:
+\begin{lstlisting}[style=konsole]
+else:
+    ^
+IndentationError: expected an indented block
+\end{lstlisting}
+Da kommt die pass-Anweisung ins Spiel. Denn wenn wir in den if-Block einfach pass setzen bekommen wir die gewollte Ausgabe:
+\begin{lstlisting}
+x=1
+while x <= 6:
+    if (x%2 != 0):
+        pass
+    else:
+        print("x ist ungerade")
+    x += 1
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+x ist ungerade
+x ist ungerade
+x ist ungerade
+\end{lstlisting}
+Der einzige Zweck dieses Statements ist also uns die Arbeit während des programmierens zu erleichtern. In fertigen Programmen kommt diese Anweisung für gewöhnlich garnicht vor.
+\paragraph{Conditional Expressions}
+Ein Conditional Expression also wörtlich übersetzt 'bedingter Ausdruck' ist eine Kontrollstruktur in Python, welche Abhängig von einer Bedingung zwei verschiedene Werte annehmen kann.\\
+Angenommen wir haben ein Boolean 'bool'. Wenn bool den Wert 'True' hat, soll eine Variable den Wert 100 annehmen, wenn der Wert 'false' ist, 5.
+Wenn man dies mit den bisherigen gelernten Werkzeugen umsetzen würde, könnte das so aussehen:
+\begin{lstlisting}[style=py]
+if bool:
+    var = 100
+else:
+    var = 5
+\end{lstlisting}
+Mit ein Conditional Expression geht dies auch schlanker:
+\begin{lstlisting}[style=py]
+var = (100 if bool == True else 5)
+\end{lstlisting}
+Die Klammern sind dabei nicht unbedingt notwendig, jedoch erhöhen sie die Übersichtlichkeit.\\
+Die 'Form' vom dem Conditional Expression lässt sich ganz gut merken, da diese sich aus der englischen Sprache ableitet: A \bbf{if} Bedingung \bbf{else} B.\\
+Besonders praktisch können Conditional Expressions in Kombination mit der print()-Funktion sein. Als Beispiel hier eine Funktion, die ausgibt ob eine Zahl 'x' in dem Intervall $ I = [5,10]$ liegt:
+\begin{lstlisting}[style=py]
+print("x ist in I" if (x>5 and x<10) else "x ist nicht in I") 
+\end{lstlisting}
+
+\subsection{Dokumentationen lesen}\label{py-basics:dokumentation}
+Auch wenn es lästig erscheint: Man kann sich beim Programmieren viel Zeit sparen, wenn man in der Lage ist Dokumentationen zu lesen, da dies bei vielen Problemen schneller geht, als zu versuchen jemanden mit genau dem gleichen Problem auf Stackoverflow zu finden. Außerdem entwickelt sich auch die Programmiersprache Python regelmäßig weiter, so dass eine Lösung die bei einer Person vor 5 Jahren funktioniert hat, vielleicht in eurer Python Version nicht mehr funktioniert.\\
+Deshalb gucken wir uns jetzt einmal an wie man so eine Dokumentation liest.\\
+Im Allgemeinen sieht die Dokumentation einer Funktion so aus:
+\vspace{3mm}\\
+\textit{Rückgabedatentyp} \bbf{Funktionsname} (\bbf{arg1}, \bbf{arg2}, arg3=1)
+\vspace{3mm}\\
+Der Rückgabedatentyp stellt dabei den Datentyp dar den eine Funktion zurückgibt. Die Übergabeparameter arg1 und arg2 sind Argumente, die die Funktion auf jedenfall benötigt. Bei arg3 ist bereits ein Wert dahinter spezifiziert. Das heißt, dass dieses \bgf{optional} ist und im Falle, dass kein drittes Argument spezifiziert wird es den angegebenen Wert annimmt, den \bgf{Defaultwert}.
+\vspace{3mm}\\
+Die Python Dokumentation findet man auf \href{https://docs.python.org/3/}{docs.python.org}. Bei der Verwendung sollte man darauf achten die richtige Python Version auszuwählen.\\
+Eine andere gute Seite ist \href{https://devdocs.io}{devdocs.io}. Dort findet ihr nicht nur die Python Dokumentation, sondern auch die Dokumentation von vielen anderen Programmiersprachen und Libarys.
+
+\subsection{Die range()-Funktion}\label{py-basics:range-fkt}
+In CompMath wird es sehr häufig vorkommen, dass ihr eine Liste über einen bestimmten Zahlenabschnitt benötigt.\\
+Bevor ihr anfangt, immer eine Liste händisch einzutippen, möchte ich euch die range()-Funktion ans Herz legen, die genau für diesen Zweck existiert und die wir im letzten Teil schon mal im Zusammenhang mit der For-Schleife gesehen haben. Kurz gesagt erstellt diese eine Folge bzw. eine Sequenz an Zahlen.\\
+Die range()-Funktion bekommt bis zu drei Parameter übergeben: range(start, stop, step).
+\begin{itemize}
+    \item \bbf{start} \bgf{(optional)}: legt den Anfangswert euer Folge fest. Dieser Parameter ist optional. Der \bbf{Defaultwert} ist 0, d. h. wenn ihr diesen Parameter nicht angebt, funktioniert die Funktion so, als hättet ihr 0 angegeben. 
+    \item \bbf{stop}: legt den Endwert euer Folge fest. Dieser Parameter ist nicht optional, d. h. wenn ihr den nicht mit angebt, funktioniert die Funktion gar nicht bzw. wirft einen Fehler aus. Ihr werdet gleich noch in den Beispielen sehen, dass euer Endwert nicht mehr dazuzählt. Also wenn der Endwert 15 ist, ist der letzte Wert der Folge 14.
+    \item \bbf{step} \bgf{(optional)}: legt die Schrittweite eurer Folgen fest. Dieser Parameter ist optional und der Defaultwert ist 1.
+\end{itemize}
+In Python2 hat die Funktion noch eine Liste zurückgegeben, was relativ ineffektiv ist. In Python3 ist das deshalb wie gesagt nicht mehr der Fall. Da bekommt man ein range-Object, welches auch Sequence genannt wird. Deshalb wird die range()-Funktion auch manchmal range()-type genant. Beispiel:
+\begin{lstlisting}[style=py]
+x = range(3,7)
+print(x)
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+range(3,7) #Ausgabe in Python3
+[3,4,5,6] #Ausgabe in Python2
+\end{lstlisting}
+Um zu veranschaulichen, wieso ihr über die Folge trotzdem iterieren könnt, kann man diese mit der Funktion list() in eine Liste umwandeln:
+\begin{lstlisting}[style=py]
+x = range(3,7)
+print(list(x))
+\end{lstlisting}
+Dann ist die Ausgabe in Python3 die gleiche Liste wie in Python2.\\
+Hier sind noch ein paar weitere nützliche Beispiele:
+\begin{lstlisting}[style=py]
+list1 = list(range(5))
+list2 = list(range(-1,-11,-1))
+list3 = list(range(5,-1,-1))
+list4 = list(reversed(range(6))) #Die reversed()-Funktion gibt eine Sequenz umgekehrt zurueck
+print(list1)
+print(list2)
+print(list3)
+print(list4)
+\end{lstlisting}
+Die Ausgabe ist dann:
+\begin{lstlisting}[style=konsole]
+[0, 1, 2, 3, 4] #list1
+[-1, -2, -3, -4, -5, -6, -7, -8, -9, -10] #list2
+[5, 4, 3, 2, 1, 0] #list3
+[5, 4, 3, 2, 1, 0] #list4
+\end{lstlisting}
+Es kann natürlich auch praktisch sein, eine Sequenz mit z. B. 0.5 Schrittweite zu haben. Das wäre mit der range()-Funktion nicht umsetzbar, da diese eine Fehlermeldung gibt, sobald man Floats als Parameter übergibt. Eine Lösung dafür bietet Numpy mit der Funktion numpy.arange(), die wir im letzten Part kennenlernen werden.
+\addopt{range() funktionsweise hinzufuegen}
+
+\subsection{List Comprehension}\label{py-basics:list-comprehension}
+List Comprehension ist eine Möglichkeit, aus einer bereits bestehenden Liste eine neue zu erstellen. Der Grundaufbau dafür ist:
+\begin{lstlisting}[style=py]
+newlist = [Expression for item in list if condition == True] 
+\end{lstlisting}
+In echten Code sollte man übrigens eine Liste niemals 'list' nennen, da ansonsten es dem Interpreter schwer fällt auseinander zu halten, wann die Funktion zur Datentypumwandlung "list()" gemeint ist und wann die Variable list. (Das gleiche gilt für int, str, float, usw.)\\
+Um mal ein Beispiel für List Comprehension zu geben: Wir haben eine Liste mit allen Zahlen von 1 bis 20 und wollen eine neue Liste mit allen geraden Zahlen. Dann können wir das folgendermaßen machen:
+\begin{lstlisting}[style=py]
+list1 = list(range(1,21))
+newlist1 = [x for x in list1 if x % 2 == 0]
+print(newlist1)
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+\end{lstlisting}
+Ein etwas komplizierteres Beispiel: Wir haben eine Liste von Tupeln. Im nullten Eintrag der Tupeln befindet sich ein String mit dem Namen einer Person und im ersten Eintrag das Alter. Wir wollen eine neue Liste haben, wo die Namen aller Personen drauf sind, die 20 oder jünger sind:
+\begin{lstlisting}[style=py]
+list2 = [('Bob', 18), ('Amelie', 21), ('Katja', 20), ('Jonas', 23), ('Luisa', 19), ('Achmed', 19), ('Tara', 17)]
+list2_a = [x[0] for x in list2 if x[1] <=20 ]
+list2_b = [x for x,y in list2 if y <= 20]
+print(list2_a)
+print(list2_b)
+\end{lstlisting}
+\begin{lstlisting}
+['Bob', 'Katja', 'Luisa', 'Achmed', 'Tara']
+['Bob', 'Katja', 'Luisa', 'Achmed', 'Tara']
+\end{lstlisting}
+\subsection{Namens-Konventionen}\label{py-basics:namen}
+Für Programmiersprachen gibt es nicht nur eine Syntax an die man sich halten muss, sondern auch Konventionen, an die man sich halten sollte. Zum einen für einen guten Programmierstil, aber auch um die Lesbarkeit für andere Programmierer zu gewährleisten.\\
+Prinzipiell gibt es erstmal ein paar allgemeine Regeln für Namen, die so bei allen Programmiersprachen gelten:
+\begin{itemize}
+    \item Vergebe aussagekräftige und konsistente Namen: Dieser Punkt wurde der Übersichtlichkeit halber bislang ein bisschen vernachlässigt und Variablen nach dem Datentypen und nicht nach dem Inhalt benannt. In Programmcode sollte man dies allerdings nicht so machen. Konsistent in dem Fall heißt, dass man gerne ein Schema bei der Benennung innerhalb eines Programms haben sollte.
+    \item Sonderzeichen, Leerzeichen, Umlaute usw. sind potenziell schwierig: Selbst wenn sie bei euch gerade funktionieren, kann dies auf anderen Geräten trotzdem zu Problemen führen.
+    \item Wenn man mehrere Wörter in einem Namen verwendet, sollte man (in Python) Snake Case oder Camel Case verwenden. In anderen Sprachen gibt es auch noch die Kebab Case und Pascal Case Schreibweisen. Diese sind in Python aber nicht üblich.
+    \begin{itemize}
+        \item \bbf{Snake Case}: Trennung der Wörter mit Hilfe eines Unterstrichs. z.B. 'snake\_case'
+        \item \bbf{Camel Case}: Kennzeichnung eines neuen Wortes durch Großschreibung, wobei der erste Buchstabe trotzdem klein geschrieben wird.  z.B. 'camelCase'. 
+        \item \bbf{Pascal Case}: (nicht üblich in Python) Kennzeichnung eines neuen Wortes durch Großschreibung, wobei der erste Buchstabe groß geschrieben wird. z.B. 'PascalCase'
+        \item \bbf{Kebab Case}: (nicht üblich in Python) Trennung der Wörter mit Hilfe eines Bindestriches. z.B. 'kebab-case'.
+    \end{itemize}
+    \item Vorsicht mit reservierten Wörtern: Wenn man Wörter in Python verwendet, die eigentlich schon für Funktionen reserviert sind oder ein Schlagwort darstellen (wie z.B. if, else, for, int, list, usw.), dann fällt einen das bei der Verwendung der Variable auf die Füße, oder spätestens, wenn man das nächste mal versucht die Funktion aufzurufen. Wenn man z.B. eine Liste list nennt, dann ist die Funktion list() von da an nicht mehr aufrufbar.
+    \item Verwende, wenn möglich, nicht allzu lange Namen, denn es kann den Code unübersichtlich machen.
+\end{itemize}
+\subsection{Libraries}
+Bevor wir anfangen uns mit bestimmten Python-Libraries auseinanderzusetzen, sollten wir 2 Sachen klären:
+\begin{enumerate}
+    \item Was sind Libraries (im Kontext des Programmierens)?
+    \item Wie verwendet man Libraries in Python?
+\end{enumerate}
+\bbf{zu 1.)} Libraries sind Sammlungen von vordefinierten Datentypen und Funktionen, sowie Routinen und Skripten, mit dem Zweck gängige Probleme auszulagern, damit andere Programmierer dadurch schneller und besser programmieren können.\\
+zu 2.) Dies haben wir bereits vorher gesehen, nämlich im Kapitel \ref{prog-basics:operatoren-modulo}, als wir eine vordefinierte Approximation von $\pi$ verwenden wollten und dafür die Mathebibliothek \textit{math} importiert haben.\\
+Unsere 3 am Anfang installierten Libraries, können wir also folgendermaßen importieren:
+\begin{lstlisting}[style=py]
+import numpy
+import scipy
+import matplotlib
+\end{lstlisting}
+Wenn wir nach dem Importieren ein Bestandteil einer Library verwenden wollen, müssen wir dennoch kenntlich machen, aus welcher Bibliothek wir diesen nehmen, in dem wir voran \textit{libraryname.} schreiben.\\
+So würde man z.B. ein NumPy-Array verwenden:
+\begin{lstlisting}[style=py]
+import numpy
+narr = numpy.array([1,2,3,4])
+\end{lstlisting}
+Bei Matplotlib gibt es noch eine Besonderheit: Überwiegend verwendet man ein spezifisches Modul, nämlich \bbf{pyplot}.
+Demnach würde man Funktionen aus diesem folgendermaßen aufrufen:
+\begin{lstlisting}
+import matplotlib
+
+matplotlib.pyplot.plot([1,2,3,4])
+matplotlib.pyplot.show()
+\end{lstlisting}
+Dies ist offensichtlich echt umständlich und davon raten auch die Matplotlib-Entwickler selbst ab (weshalb es auch an immer mehr Stellen nicht mehr richtig funktioniert) und weshalb man glücklicherweise einen \textit{alias} erstellen kann:
+\begin{lstlisting}[style=py]
+import matplotlib.pyplot as plt
+import numpy as np
+
+narr = np.array([1,2,3,4])
+plt.plot(narr)
+plt.show()
+\end{lstlisting}
+Es gibt noch weitere Varianten zum Importieren, die äquivalent sind oder wo man nicht einmal den Alias der Bibliothek davor schreiben muss. Da das davor schreiben des Library-Alias vor dem verwendeten Bibliotheksbestandteil aber die Lesbarkeit erhöht, werden wir erstmal dabei bleiben.\vspace{5mm}\\
+Und eine kurze Anmerkung, bevor es mit NumPy weitergeht: Vergleicht mal die Art, wie Bibliotheken importiert werden mit dem Importieren eures eigenen Skripts in dem interaktiven Modus, wie wir es im Kapitel \ref{py-basics:ausfuehren} getan haben.
+
+\section{Beyond the Python-Basics}
+\subsection{weitere Datentypen \& Funktionen}
+\subsubsection{Tuples}\label{py-adv:tuples}
+
+\addinfo{Tupel hinzufügen}
+
+\subsubsection{Dictionaries}\label{py-adv:dict}
+Dictionaries sind Datentypen, die letzendlich genau das tun, was man sich unter dem Begriff vorstellt: Sie ordnen jeden Element der Kategorie 1 ein Element der Kategorie 2 zu. Zum Beispiel jeden deutschen Wort die englische Übersetzung, jedem Produkt einen Preis oder jeden Zeichen ein Ascii-Code:
+\infoboxcode{.5\textwidth}{2}{Was ist der ASCII-Code?}{Da Computer bekanntlich nur Zahlen im Binärsystem abspeichern können, brauchen wir für jedes Zeichen eine Zahl, die dem zugeordnet werden kann. Dabei kommt der ASCII-Code ins Spiel:\\
+ASCII steht für \bbf{A}merican \bbf{S}tandart \bbf{C}ode for \bbf{I}nformation \bbf{I}nterchange und ist die standardisierte Kodierung für Zeichensätze.\\
+Mittlerweile sind aber sehr viele Zeichen hinzugekommen, wie z.B. Umlaute, aber auch Smileys und Schriftzeichen aus sämtlichen anderen Sprachen, weshalb ASCII mit seinen 128 Zeichen heutzutage zwar die Grundlage für moderne Zeichencodierung darstellt, es aber sehr viele Erweiterungen gibt.}
+\begin{lstlisting}[style=py]
+asciitable = {'A': 65,
+              'B': 66,
+              'C': 67,
+              'D': 68,
+              'E': 69,
+              'F': 70,
+              'G': 71,
+              'H': 72,
+              'I': 73,
+              'J': 74,
+              'K': 75,
+              'L': 76,
+              'M': 77,
+              'N': 78,
+              'O': 79,
+              'P': 80,
+              'Q': 81,
+              'R': 82,
+              'S': 83,
+              'T': 84,
+              'U': 85,
+              'V': 86,
+              'W': 87,
+              'X': 88,
+              'Y': 89,
+              'Z': 90}
+\end{lstlisting}
+Wenn wir jetzt den ASCII Wert eines Buchstabens erfahren wollen, können wir uns dieses folgendermaßen ausgeben lassen:
+\begin{lstlisting}[style=py]
+print(asciitable["B"]) #Output: 66
+print(asciitable["R"]) #Output: 82
+\end{lstlisting}
+Diese Paare in Dictionaries nennt man \bbf{Schlüssel-Wert-Paare} (oder \bbf{Key-value-Pairs}), wobei der erste Wert immer der Schlüssel und der zweite der Wert ist.\\
+Bevor man die Dictionaries eintippt, gibt es auch für diesen Datenypen eine Funktion um einen anderen Datentypen in ein Dictionary zu konvertieren, die \href{https://docs.python.org/3/library/stdtypes.html#dict}{dict()}-Funktion:
+\begin{lstlisting}[style=py]
+ascii_list = [['A', 65], ['B', 66], ['C', 67], ['D', 68]]
+print(dict(ascii_list)) #Output: {'A': 65, 'B': 66, 'C': 67, 'D': 68}
+\end{lstlisting}
+Wenn man die Schlüssel und Wert aber nicht in einer 2-dimensionalen Liste, sondern in 2 seperaten Listen gegeben hat, dann kann man die \href{https://docs.python.org/3/library/functions.html#zip}{zip()}-Funktion verwenden:
+\begin{lstlisting}[style=py]
+ascii_Keys = ['A', 'B', 'C', 'D', 'E', 'F']
+ascii_Values = range(65, 71)
+print(dict(zip(ascii_Keys, ascii_Values))) #Output: {'A': 65, 'B': 66, 'C': 67, 'D': 68, 'E': 69, 'F': 70}
+\end{lstlisting}\vspace{5mm}
+Bei der richtigen Verwendung von Dictionaries sollte man aber auch einige Sachen beachten:\\
+Dictionaries sind seit Python 3.7 geordnete Sammlungen von Elementen. Davor waren sie ungeordnet. Wenn man sich also nicht sicher ist, ob man die neuste Python Version hat, lohnt es sich das zu überprüfen.\vspace{3mm}\\
+Wenn in der Schlüssel-Spalte mehrmals der gleiche Wert enthalten ist, wird der letzte davon ausgegeben:
+\begin{lstlisting}[style=py]
+asciitable = {'A': 65,
+              'B': 66,
+              'B': 67,
+              'D': 68}
+print(asciitable["B"]) #Output: 67
+\end{lstlisting}
+Prinzipiell kann man immer nur dem Schlüssel des Dictionaries einen Wert zuordnen. Wenn man auch einen Wert einen Schlüssel zugeordnet möchte, kann man z.B. eine Funktion schreiben, die ein zweites 'umgedrehtes' Dictionary erstellt oder über die Elemente des Dictionaries iteriert und diese überprüft und bei Übereinstimmung des Werts den Schlüssel ausgibt.\vspace{3mm}\\
+Wenn man für einen Schlüssel mehrere Werte aus verschiedenen Kategorien hat, zum Beispiel ein Englisches Wort und die deutsche, französische und spanische Übersetzung oder die ASCII-Tabelle nicht nur in Zeichen und Dezimalzahl, sondern auch noch binärzahl haben möchte, dann kann man sich dafür ein Dictionary der Dictionaries erstellen oder ein Subdictionary in dem Dictionary erstellen:
+\begin{lstlisting}[style=py]
+ascii_letters = ['A', 'B', 'C', 'D', 'E', 'F']
+ascii_dezimal = range(65, 71)
+ascii_binary = list(map(lambda x: bin(x)[2:], ascii_dezimal))
+
+super_dict = {
+    ascii_letters[i]: {'decimal': ascii_dezimal[i], 'binary': ascii_binary[i]}
+    for i in range(len(ascii_letters))
+}
+
+print(super_dict) #Output: {'A': {'decimal': 65, 'binary': '1000001'}, 'B': {'decimal': 66, 'binary': '1000010'}, 'C': {'decimal': 67, 'binary': '1000011'}, 'D': {'decimal': 68, 'binary': '1000100'}, 'E': {'decimal': 69, 'binary': '1000101'}, 'F': {'decimal': 70, 'binary': '1000110'}}
+print(super_dict['B']) #Output: {'decimal': 66, 'binary': '1000010'}
+print(super_dict['D']['decimal']) #Output: 68
+print(super_dict['F']['binary']) #Output: 1000110
+\end{lstlisting}
+
+\subsubsection{Die enumerate()-Funktion}\label{opt:enumerate-fkt} \href{https://docs.python.org/3/library/functions.html#enumerate}{enumerate()}-Funktion in Python tut letzendlich genau das, was ihr name sagt: Sie numeriert Elemente einer iterierbaren Variable:
+\begin{lstlisting}[style = py]
+weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+print(list(enumerate(weekdays))) #Output: [(0, 'Montag'), (1, 'Dienstag'), (2, 'Mittwoch'), (3, 'Donnerstag'), (4, 'Freitag'), (5, 'Samstag'), (6, 'Sonntag')]
+\end{lstlisting}
+Der default start-Wert ist, wie üblich, 0. Wenn wir von 1 anfangen wollen zu zählen, dann können wir dies auch spezifizieren:
+\begin{lstlisting}[style=py]
+weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+print(list(enumerate(weekdays, start=1))) #Output: [(1, 'Montag'), (2, 'Dienstag'), (3, 'Mittwoch'), (4, 'Donnerstag'), (5, 'Freitag'), (6, 'Samstag'), (7, 'Sonntag')]
+\end{lstlisting}
+Standardmäßig gibt die enumerate()-Funktion ein enumerate-Object zurück. Wenn wir darauf die list()-Funktion anwenden, bekommen wir die Tupel-in-Liste-Schreibweise zurück. Da wir jeder Zahl einen Wochentag zugeordnet haben, stellt dieses Beispiel aber auch ein optimaler Kandidat für einen Dictionary dar. Dies ist genauso einfach zu implementieren:
+\begin{lstlisting}[style=py]
+weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+print(dict(enumerate(weekdays, start=1))) #Output: {1: 'Montag', 2: 'Dienstag', 3: 'Mittwoch', 4: 'Donnerstag', 5: 'Freitag', 6: 'Samstag', 7: 'Sonntag'}
+\end{lstlisting}
+\subsubsection{Sets}\label{opt:sets}
+\addopt{Set-Datentyp hinzufügen}
+
+\subsection{Anonyme Funktionen \& Funktionen höherer Ordnung}\label{py-adv:anonym-hoehere-fkt}
+\addopt{Definition Anonyme Funktion \& Funktionen hoeherer Ordnung}
+\subsubsection{Die map()-Funktion}\label{opt:map-fkt}
+Die \href{https://docs.python.org/3/library/functions.html#map}{map()}-Funktion ist besonders praktisch, wenn man mit iterierbaren Datentypen wie Listen oder Tupeln arbeitet. Sie bekommt als erstes Argument eine Funktion und als zweites einen iterierbare Variable übergeben und wendet dann diese Funktion auf jedes einzelne Element an. Zurückgegeben bekommt man ein map-Object, was auch ein iterierbarer Datentyp ist. Mit der list()-Funktion kann man sich dieses einfach als Liste darstellen lassen.\\
+Beispiel: Wir haben eine Liste gegeben und wollen jedes Element in der Liste quadrieren. Ohne map()-Funktion könnten wir über die Liste iterieren und jedes Element einzelnd quadrieren und dabei entweder in einer neuen Liste speichern oder das Element der alten Liste überschreiben. Mit der map()-Funktion, können wir dies ein bisschen kürzer ausdrücken:
+\begin{lstlisting}[style=py]
+list1 = [1,2,3,4,5]
+def quad(x):
+    return x**2
+list2 = list(map(quad, list1))
+print(list2) #Output: [1, 4, 9, 16, 25]
+\end{lstlisting}
+
+\subsubsection{Der Lambda-Operator}\label{py-adv:lambda}
+Mit dem Lambda-Operator erzeugte Funktionen können 'anonym' sein. Das heißt, die Funktion hat keinen Namen. Sie kommen ursprünglich aus der funktionellen Programmierung.\\
+Ein \href{https://docs.python.org/3/library/ast.html#ast.Lambda}{Lambda-Operator} in Python, der $f(x,y) = x^2 + y^2$ implementiert sieht folgendermaßen aus:
+\begin{lstlisting}[style = py]
+f = lambda x,y: x**2 + y**2
+f(2,3) #Aufruf der Lambda-Funktion
+\end{lstlisting}
+Mal abgesehen davon, dass man sich mit dem lambda-Operator die ein oder andere Zeile Code spart, wird die Eleganz des Operators vor allem sichtbar in Kombination mit der map()-Funktion, hier am Beispiel der zu quadrierenden Liste:
+\begin{lstlisting}
+list1 = range(1,6) #equivalent zu [1,2,3,4,5]
+list2 = list(map(lambda x: x**2, list1))
+print(list2) #Output: [1, 4, 9, 16, 25]
+\end{lstlisting}
+
+\subsubsection{join()-Funktion}\label{py-adv:join-fkt}
+\addinfo{join()-Funktion}
+\subsubsection{reduce()-Funktion}\label{py-adv:reduce-fkt}
+\addinfo{reduce()-Funktion}
+\subsubsection{filter()-Funktion}\label{py-adv:filter-fkt}
+\addinfo{filter()-Funktion}
+\addinfo{generators, objects \& yield}
+
+%pop & push
+
+\section{NumPy-Basics}
+\subsection{Wozu braucht man NumPy?}
+In der CoMa-Vorlesung kommt man relativ schnell an den Punkt, wo man mit Vektoren und Matrizen rechnet und auch in den Programmieraufgaben damit arbeiten muss.\\
+Dabei stellt sich als Erstes die Frage, wie man Vektoren und Matrizen überhaupt in Python implementiert? Mit unserer bisherigen Erfahrung mit Python, könnten wir zum Beispiel Vektoren als Liste speichern und Matrizen als Liste von Listen.\\
+Beispiel:
+\begin{minipage}{0.45\textwidth}
+\begin{align*}
+e_1 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad I_3 = \begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\end{align*}
+\end{minipage}
+\begin{minipage}{0.45\textwidth}
+\begin{lstlisting}[style=py]
+e1 = [1, 0, 0]
+I3 = [[1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1]]
+\end{lstlisting}
+\end{minipage}
+Was erstmal nach einer guten Lösung aussieht, bringt aber schnell ein paar Probleme mit sich, die bei den Python Listen aus mathematischer Sicht nicht sinnvoll sind: Beispielsweise kann eine Liste in Python verschiedene Datentypen enthalten. Diese Flexibilität ist aus der reinen Programmierer-Sicht bestimmt praktisch, aber wenn man Funktionen für Matrizen und Vektoren implementieren möchte, wäre es auf dauer schon ziemlich aufwendig jedes mal überprüfen zu müssen, ob die übergebene Liste auch die Eigenschaften einer Matrix hat.\\
+Dies ist einer der Gründe, wieso für mathematische Zwecke folgender Datentyp bevorzugt wird:
+\subsection{Das NumPy-Array}
+Das NumPy-Array ist ein Datentyp aus der Python-Erweiterung NumPy, welcher durch klassische Listen erzeugt wird und die Eigenschaften der Liste so modifiziert, dass mathematische Operationen auf diesen effektiv angewendet werden können.\\
+Um deutlich zu machen, wieso NumPy-Arrays und keine Listen verwendet werden sollten, hier eine Übersicht, worin sich diese unterscheiden.
+\FloatBarrier
+\begin{table}[h]
+    \centering
+    %\setlength{\leftmargini}{0.4cm}
+    \begin{tabular}{| m{0.475\textwidth} | m{0.475\textwidth}|}
+    \hline
+    \rowcolor{FUblue}
+         \textbf{\textcolor{white}{Python-Liste}} & \textbf{\textcolor{white}{NumPy-Array}} \\
+         \hline
+       Es können verschiedene Datentypen enthalten sein. &
+       Dies ist ein \bbf{homogener} Datentyp, d.h. es können nur Daten vom gleichen Datentyp enthalten sein. Wenn unterschiedliche Datentypen enthalten sind, gibt es entweder eine Fehlermeldung oder die  Elemente werden angepasst.\\
+       \hline
+       Listen sind \bbf{dynamisch} (d.h. ihre Länge ist Variabel) & Die Länge (bzw. hier eher Dimension) steht von Anfang an fest.
+       \\
+       \hline
+       Für jedes Element werden bestimmte Metadaten gespeichert, wie den Datentypen und ein Pointer (dies ist ein Datentyp, der auf eine bestimmte Position im Speicher zeigt\footnotemark) & Es werden Metadaten für die gesamte Liste gespeichert, wie z.B. welcher Datentyp enthalten ist und die Form (Dimension) und weitere mathematisch relevante. In der Regel sind es aber insgesamt weniger als bei einer Liste.\\
+       \hline
+       Die Elemente einer Liste werden nicht zwangsläufig angrenzend gespeichert (Eine Konsequenz der Flexibilität). Dies sorgt dafür, dass die Liste im Vergleich ein ineffizienter ist. & Die Elemente werden \textit{zusammenhängend} gespeichert.\\
+       \hline
+       Die hohe Flexibilität (sowohl bzgl. der Größe, als auch der enthaltenen Datentypen) geht mit einer schlechteren Performance bei numerischen Berechnungen einher. & Der Datentyp hat eine vergleichsweise \bbf{gute Performance bei numerischen Operationen} (schließlich wurde er auch dafür erstellt). \\ \hline
+       Die arithmetischen Operatoren sind nicht zwangsläufig implementiert oder nicht so implementiert, wie man es für die Arbeit mit Vektoren und Matrizen benötigen würde. (Beispiel: Addition verkettet zwei Listen, Subtraktion ist nicht definiert) & Die arithmetischen Operatoren funktionieren überwiegend so, wie in der Mathematik benötigt. (Beispiel: Addition addiert elementweise, Subtraktion subtrahiert elementweise)\\ \hline
+    \end{tabular}
+    \caption{Vergleich: Liste und NumPy-Array}
+    \label{tab:cmp-list-nparray}
+\end{table}
+\FloatBarrier
+\footnotetext{Ja, dies ist eine starke Vereinfachung. Aber dies ist kein C oder C++ Kurs!}
+Einige nennen NumPy-Arrays auch einfach nur \bbf{Arrays}. Formal betrachtet ist dies korrekt, denn NumPy-Arrays haben die Eigenschaften nach der Definition eines Arrays. Jedoch verwenden viele, dadurch, dass es \textit{nativ} keinen Array-Datentyp in Python gibt, Array als auch Synonym für Liste. Deshalb ergibt es kommunikationstechnisch Sinn immer spezifisch NumPy-Array und Liste zu verwenden.
+\paragraph{Doch wie erzeugt man NumPy-Arrays eigentlich?}
+Dies macht man mit einer Funktion, die ein (N-Dimensionales) NumPy-Array erzeugt. Am gängigsten ist die Funktion \href{https://numpy.org/devdocs/reference/generated/numpy.array.html}{numpy.array()}. Das einzige nicht-optionale Argument ist dabei eine Liste.\\
+\addopt{ndarray - der wahre Datentyp hinter np array und erzeugen von arrays}
+Wir könnten das obige Beispiel also folgendermaßen implementieren:\\
+\begin{minipage}{0.46\textwidth}
+\textcolor{FUblue}{Variante 1:}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+e1 = [1, 0, 0]
+I3 = [[1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1]]
+e1, I3 = np.array(e1), np.array(I3)
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+\textcolor{FUblue}{Variante 2:}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+e1 = np.array([1, 0, 0])
+
+I3 = np.array([[1, 0, 0],
+               [0, 1, 0],
+               [0, 0, 1]])
+\end{lstlisting}
+\end{minipage}
+\vspace{2.5mm}\\
+Es können allerdings nicht aus allen Listen NumPy-Arrays erzeugt werden. Diese Listen sind aber für die mathematischen Anwendungen in der Regel nicht relevant.\\
+\addinfo{Hinzufügen, welche Listen zur Erzeugung von NumPy Arrays verwendet werden koennen \& bei welchen man aufpassen muss}
+
+\subsubsection{Nützliche Matrizen}
+Es gibt viele Matrizen, die in der Mathematik häufig verwendet werden und wo es echt zeitsparend wäre, wenn man diese nicht jedes Mal eintippen müsste bzw. welche man auch flexibel in einer aus mathematischer Sicht sinnvollen Größe erzeugen kann.\\
+Dies sind die wichtigsten (wobei im folgenden gilt: $n, m \in \mathbb{N}$)\\
+\begin{minipage}{0.15\textwidth}
+\bbf{Die $(n\times n)$\\ Einheitsmatrix:}
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\begin{align*} I_n &= 
+\begin{pmatrix}
+1 & 0 & \cdots & 0\\
+0 & 1 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & 1
+\end{pmatrix}\\
+&= (\delta_{ij})_{i,j = 1, \dots, n}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+n = 3 #kann beliebiger Integer sein
+I_n = np.eye(n)
+\end{lstlisting}
+\end{minipage}
+\vspace{2.5mm}\\
+Das $\delta_{ij}$ in der Definition ist übrigens das Kronecker-Delta, definiert durch:
+\begin{align*}
+    \delta_{ij} &= \begin{cases}
+    1 & \text{if } i=j\\
+    0 & \text{else}
+\end{cases}
+\end{align*}
+Einer der Gründe, wieso diese Matrix so relevant ist, weil sie das neutrale Element der Matrizenmultiplikation ist (mehr dazu in LinA 1).\vspace{5mm}\\
+Analog dazu stellt die Nullmatrix das neutrale Element bei der Matrizenaddition dar. Diese bekommen wir durch die \href{https://numpy.org/doc/2.3/reference/generated/numpy.zeros.html}{np.zeros()}-Funktion \vspace{2.5mm}\\
+\begin{minipage}{0.15\textwidth}
+\bbf{Die $(n\times m)$\\ Nullmatrix:}
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\begin{align*} 0_{nm} &= 
+\begin{pmatrix}
+0 & 0 & \cdots & 0\\
+0 & 0 & \cdots & 0\\
+\vdots & \vdots & \ddots & \vdots\\
+0 & 0 & \cdots & 0
+\end{pmatrix}\\
+&= 0_{i = 1, \dots, n, j = 1, \dots, m}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+n = 3 #kann beliebiger Integer sein
+m = 4 #kann auch beliebiger Integer sein
+nullmatrix_nm = np.zeros((n,m)) #n x m Nullmatrix
+nullmatrix_nn = np.zeros(n) #n x n Nullmatrix
+\end{lstlisting}
+\end{minipage}
+\vspace{2.5mm}\\
+\noindent Bitte achtet darauf, bei unterschiedlicher Zeilen- und Spaltenanzahl die Form immer in ein Tupel zu packen. Dies erscheint zwar erstmal umständlich, wir werden aber sehen, dass dies aus technischer Sicht sinnvoll ist, sobald wir die Shape-Funktion \addref{Shape Funktion verlinken} sehen (welche in die Größe bzw. Dimension einer Matrix auch als Tupel ausgibt).\vspace{5mm}\\
+Auch wenn die Einsmatrix keine so wichtige mathematische Rolle hat wie die vorherigen beiden Matrizen, ist sie technisch relevant. Denn wie im Vergleich zwischen einer Liste und einem NumPy-Array (\autoref{tab:cmp-list-nparray}) erwähnt, steht die Größe bei letzterer von Anfang fest. Falls wir die Einträge einer Matrix erst im Verlauf unseres Skripts berechnen, kann es trotzdem sinnvoll sein, eine Matrix der richtigen Größe am Anfang mit Platzhaltereinträgen zu \textit{initialisieren} und nicht immer ist die Nullmatrix die sinnvollste Wahl. Die Einsmatrix kann mit der Funktion \href{https://numpy.org/doc/stable/reference/generated/numpy.ones.html}{np.ones()} erzeugt werden.\vspace{2.5mm}\\
+\begin{minipage}{0.15\textwidth}
+\bbf{Die $(n\times m)$\\ Einsmatrix:}
+\end{minipage}\hfill
+\begin{minipage}{0.35\textwidth}
+\begin{align*} \mathbbm{1}_{nm} &= 
+\begin{pmatrix}
+1 & 1 & \cdots & 1\\
+1 & 1 & \cdots & 1\\
+\vdots & \vdots & \ddots & \vdots\\
+1 & 1 & \cdots & 1
+\end{pmatrix}\\
+&= 1_{i = 1, \dots, n, j = 1, \dots, m}
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}{0.5\textwidth}
+\begin{lstlisting}[style=py]
+import numpy as np
+
+n = 3 #kann beliebiger Integer sein
+m = 4 #kann auch beliebiger Integer sein
+nullmatrix_nm = np.ones((n,m)) #n x m Nullmatrix
+nullmatrix_nn = np.ones(n) #n x n Nullmatrix
+\end{lstlisting}
+\end{minipage}
+\vspace{2.5mm}\\
+\subsubsection{Gitter}
+Oft werdet ihr in der Computerorientierten Mathematik bestimmte Werte (z.B. die Werte einer Funktion) auf Gittern betrachten.
+\addinfo{Gitter hinzufügen}
+\subsection{Matrixoperatoren \& -funktionen}
+\subsubsection{Matrixoperatoren}
+\subsubsection{Indizierung von Matrizen}
+\subsubsection{Inverse einer Matrix \& Lineare Gleichungssysteme}
+\subsection{mathematische Konstanten \& Funktionen}
+
+\section{Matplotlib-Basics}
+
+\part*{Anhang}
+\section{Dateien lesen und schreiben}\label{py-adv:files}
+Die letzten praktischen Funktionen die wir uns in diesen Kapiteln angucken, sind die Funktionen zum lesen und schreiben von Dateien. Dies kommt ein vor allem zu gute, wenn man zum Beispiel eine Datei mit vielen Daten einlesen oder ändern will oder in nächstem Kapitel ein Plot als Bild speichern will.\\
+
+\paragraph{Öffnen einer Datei}
+Um die Datei zu lesen oder zu schreiben, müssen wir sie erstmal öffnen. Dafür verwenden wir die \bbf{open()-Funktion}. Dieser Funktion übergibt man eine Datei, (bzw. wenn die Datei nicht im selben Verzeichnis wie die Python-Datei ist muss man auch dem Pfad zur Datei übergeben) und einen Modus, also open("Dateiname.endung" , "Modus")\\
+Betrachten wir erstmal 4 verschiedene Modi:
+\begin{itemize}
+    \item \bbf{read}: Schreibweise: r. Das bedeutet, dass die Datei nur zum lesen geöffnet wird.
+    \item \bbf{write}: Schreibweise: w. Damit öffnet man die Datei nur zum schreiben.
+    \item \bbf{append}: Schreibweise: a. Die Datei wird wieder nur zum schreiben geöffnet. Im Gegensatz zum Write-Modus wird beim bestehen einer gleichnamigen Datei diese nicht überschrieben, sondern erweitert.
+    \item \bbf{read and write}: Schreibweisen: r+, w+, a+. Dadurch wird die Datei zum lesen und schreiben geöffnet. Der einzige Unterschied zwischen r+,a+ und w+ ist, dass bei w+ eine vorher bestehende Datei überschrieben wird.
+\end{itemize}
+Es gibt noch weitere Modi, welche die Dateien im Binärmodus öffnen. Dies ist aber erstmal nicht wichtig für uns.\\\
+Die open()-Funktion gibt uns ein File Obejct zurück.\\
+Nach dem man alles mit der Datei gemacht hat was man tun wollte, sollte man die Datei wieder schließen. Dies nicht zu tun, erzeugt einem in neueren Python-Versionen keinen Fehler mehr, gehört aber zum guten Programmierstil. Denn wenn man zum Beispiel eine Datei mehrfach öffnet bearbeitet und nicht wieder schließt, kann es vorkommen, das Änderungen nicht vorgenommen werden oder andere Programme können die Datei dann möglicherweise garnicht öffnen. Das schließen der Datei können wir mit der \bbf{close()-Funktion} tun. \vspace{5mm}\\
+Wir haben eine Datei 'namen.txt' mit folgendem Inhalt:
+\begin{lstlisting}[style=konsole]
+Bob 18
+Amelie 21
+Katja 20
+Jonas 23
+Luisa 19
+Achmed 19
+Tara 17
+\end{lstlisting}
+Das öffnen der Datei würde dann so möglich:
+\begin{lstlisting}[style=py]
+datei = open("namen.txt","r")
+#Operationen auf unserer Datei
+datei.close()
+\end{lstlisting}
+
+Es gibt aber noch eine weitere (elegante) Möglichkeit, wie wir die Datei öffnen und schließen können, ohne dass wir die close()-Funktion dafür verwenden: Dafür verwenden wir das \bbf{with}-Statement. Dieses wird im Allgemeinen dafür eingesetzt, wenn man Operationen anwendet, die auch wieder korrekt deinitialisiert werden müssen, wie das schließen unserer Datei. Das with-Statement überträgt dabei die Verantwortung für deinitialisieren auf das Objekt selber.\\
+Unser Code von oben würde dann so aussehen:
+\begin{lstlisting}[style=py]
+with open("namen.txt","r") as datei:
+    #Operationen auf unserer Datei
+\end{lstlisting}
+
+\paragraph{Lesen der Datei}
+Nachdem wir die Datei geöffnet haben, ist das Lesen der Datei jenachdem was man machen will und wie die Daten gespeichert sind sehr einfach oder ein bisschen friemelig.\\
+Versuchen wir unsere Datei erstmal \bbf{Zeilenweise auszulesen}, das geht nämlich ziemlich einfach, denn wir können Zeilenweise über ein File-Object iterieren:
+\begin{lstlisting}[style=py]
+with open("namen.txt","r") as datei:
+    for zeile in datei:
+        print(zeile)
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+Bob 18
+Amelie 21
+Katja 20
+Jonas 23
+Luisa 19
+Achmed 19
+Tara 17
+\end{lstlisting}
+\vspace{5mm}
+Als nächstes wollen wir die Datei so auslesen, dass wir unsere 'list2' von oben bekommen, also jede Zeile wird zu einem Listenelement und alle mit einem Leerzeichen getrennten Teile werden in einem Tupel getrennt. Dies können wir mit der Methode split tun, welcher wir ein Leerzeichen übergeben. Zurückgeben tut uns diese Funktion eine Liste, wobei jede Zeile eine Unterliste ist.
+\begin{lstlisting}[style=py]
+list2 = []
+with open("namen.txt","r") as datei:
+    for zeile in datei:
+        zuordnung = zeile.split(" ") #Teilen der Zeile bei jedem Leerzeichen, gibt Liste zurueck
+        list2 += [(zuordnung[0], int(zuordnung[1]))] #Verkettung der Listen und konvertieren von string zu integer
+    print(list2)
+\end{lstlisting}
+Wenn wir etwas aus einer Datei auslesen, wird der Inhalt erstmal als String interpretiert. Deshalb müssen wir die Zahlen dementsprechend noch konvertieren. Unsere Ausgabe sieht dann so aus:
+\begin{lstlisting}[style=konsole]
+[('Bob', 18), ('Amelie', 21), ('Katja', 20), ('Jonas', 23), ('Luisa', 19), ('Achmed', 19), ('Tara', 17)]
+\end{lstlisting}
+
+\paragraph{Schreiben in eine Datei}
+Als letztes wollen wir in unsere Datei schreiben. Als erstes wollen wir weitere Daten einer Person Anhängen, dafür nehmen wir Anne, 22. Dafür müssen wir an die oben erwähnten Modi der open()-Funktion erinnern: Denn für das anhängen existiert doch der append-Modus.\\
+Mit der write()-Funktion schreiben wir dann in die Datei. Dieser Funktion müssen wir einen String übergeben.
+\begin{lstlisting}[style=py]
+neueDaten = ('Anne', 22)
+with open("namen.txt","a") as datei:
+    datei.write(neueDaten[0]+" "+str(neueDaten[1])+"\n")
+\end{lstlisting}
+Die Escape Sequence \textbackslash n macht einen Zeilenumbruch in einem String. Man kann dies also auch verwenden um mit der print()-Funktion etwas über mehrere Zeilen auszugeben.\\
+Eine \bbf{Escape Sequence} ist ein Zeichenkombination, welche eine andere Bedeutung hat als die literarische Bedeutung dieser Zeichen. Die wahrscheinlich häufigste Escape Sequence die wir verwenden sind die Anführungszeichen ' oder " um einen String einzuleiten. Abgesehen von diesen Beispiel werden die meisten Escape Sequenzen in Python mit einem Backslash \textbackslash eingeleitet. Wenn wir versuchen würden diesen so print("\textbackslash ") auszugeben, würden wir eine Fehlermeldung bekommen. Deshalb ist dieses Symbol auch über eine Escape Sequence definiert. So würde es nämlich funktionieren:
+\begin{lstlisting}[style=py]
+print("\\")
+\end{lstlisting}
+\begin{lstlisting}[style=konsole]
+\
+\end{lstlisting}
+
+%\section{Glossar}
+%Ideen: Library & Framework, casten, Algorithmus, (Terminal, Kommandozeile & Shell), (Skript, Programm, Routine & Funktion)
+%\section{Terminal-Basics}
+%Pfad zur Datei angeben
+%\section{Command Line Arguments} %Argparse 
+%\section{Kompilierung, Interpretierung, Quellcode}
+
+%section{Programmierparadigmen}
+%Da Python eine Multiparadigmen Sprache ist, versucht mehrere Programmierparadigmen zu bedienen, wie z.B. Objektorientierte Programmierung, funktionelle Programmierung und prozedurale Programmierung.\\
+\begin{center}
+    \bbf{to be continued ...}
+\end{center}
+\listoftodos
+\end{document}
